@@ -9,5 +9,7 @@ private:
 public:
 
     Window();
+
+    ~Window();
 };
 
