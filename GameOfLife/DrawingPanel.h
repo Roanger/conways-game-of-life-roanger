@@ -16,7 +16,9 @@ private:
     int gridX;
 
     int gridY;
+    //added cellW and cellH for 1.9 and deleted cell
+    int cellW;
 
-    int cell;
+    int cellH;
 };
 

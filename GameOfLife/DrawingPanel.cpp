@@ -3,7 +3,7 @@
 #include "wx/dcbuffer.h"
 
 //ok i have made some adjustments here wxPanel(window, wxID_ANY) does not seem to need all the param i had in it before
-DrawingPanel::DrawingPanel(wxWindow* window) : wxPanel(window, wxID_ANY), gridX(15), gridY(15), cell(10)
+DrawingPanel::DrawingPanel(wxWindow* window) : wxPanel(window, wxID_ANY), gridX(15), gridY(15), cellW(), cellH()//1.9 added cellW and cellH
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 
@@ -33,18 +33,25 @@ void DrawingPanel::OnPaint(wxPaintEvent& Paint)
 	gc->SetPen(*wxBLACK_PEN);
 
 	gc->SetBrush(*wxWHITE_BRUSH);
+	//1.9 calculate the size based on the panel
+	int windowW, windowH;
+	//use GetSize to find the width and height from wxWindow
+	GetSize(&windowW, &windowH);
+
+	int cellW = windowW / gridX;
+	int cellH = windowH / gridY;
 
 	
 	//im sure we will build on this later but i get my grid for now
 	for (int i = 0; i < gridY; i++)
 	{
-		for (int j = 1; j < gridX; j++)
+		for (int j = 0; j < gridX; j++)
 		{
-			int x = j * cell;
+			int x = j * cellW;
 
-			int y = i * cell;
+			int y = i * cellH;
 
-			gc->DrawRectangle(x, y, cell, cell);
+			gc->DrawRectangle(x, y, cellW, cellH);
 		}
 	}
 
