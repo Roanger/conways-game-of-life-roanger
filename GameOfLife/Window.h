@@ -4,6 +4,8 @@ class Window :
     public wxFrame
 {
 private:
+
+    
     
 
 public:
