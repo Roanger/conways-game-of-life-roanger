@@ -2,8 +2,13 @@
 #include "wx/graphics.h"
 #include "wx/dcbuffer.h"
 
+wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
+	EVT_PAINT(DrawingPanel::OnPaint)
+wxEND_EVENT_TABLE()
+
+
 //ok i have made some adjustments here wxPanel(window, wxID_ANY) does not seem to need all the param i had in it before
-DrawingPanel::DrawingPanel(wxWindow* window) : wxPanel(window, wxID_ANY), gridX(15), gridY(15), cellW(), cellH()//1.9 added cellW and cellH
+DrawingPanel::DrawingPanel(wxWindow* window, wxSize size) : wxPanel(window, wxID_ANY, wxPoint(0,0), size), gridX(15), gridY(15), cellW(), cellH()//1.9 added cellW and cellH
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 
@@ -17,7 +22,16 @@ DrawingPanel::~DrawingPanel()
 
 }
 
-void DrawingPanel::OnPaint(wxPaintEvent& Paint)
+void DrawingPanel::SetSize(const wxSize& _Size)
+{
+	wxPanel::SetSize(_Size);
+
+	Refresh();
+}
+
+
+
+void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 {
 	wxAutoBufferedPaintDC dc(this);
 
@@ -38,30 +52,25 @@ void DrawingPanel::OnPaint(wxPaintEvent& Paint)
 	//use GetSize to find the width and height from wxWindow
 	GetSize(&windowW, &windowH);
 
-	int cellW = windowW / gridX;
-	int cellH = windowH / gridY;
+	this->cellW = windowW / gridX;
+	this->cellH = windowH / gridY;
 
-	
+
 	//im sure we will build on this later but i get my grid for now
 	for (int i = 0; i < gridY; i++)
 	{
 		for (int j = 0; j < gridX; j++)
 		{
-			int x = j * cellW;
+			float x = j * this->cellW;
 
-			int y = i * cellH;
+			float y = i * this->cellH;
 
-			gc->DrawRectangle(x, y, cellW, cellH);
+			gc->DrawRectangle(x, y, this->cellW, this->cellH);
 		}
 	}
 
-
-	//gc->DrawRectangle(3, 3, 100, 100);
-
-	//gc->DrawRoundedRectangle(3, 110, 85, 85, 5); //these were used for 1.7 testing
-
-	//gc->DrawEllipse(110, 3, 99, 99);
-
 }
+
+
 
 

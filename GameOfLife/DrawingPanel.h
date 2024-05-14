@@ -5,13 +5,15 @@ class DrawingPanel :
 {
 public:
 
-    DrawingPanel(wxWindow* window);
+    DrawingPanel(wxWindow* window, wxSize size);
 
     ~DrawingPanel();
 
+    void SetSize(const wxSize& _size);
+
 private:
 
-    void OnPaint(wxPaintEvent& Paint);
+    void OnPaint(wxPaintEvent& _Paint);
     //added x,y and cell for 1.8
     int gridX;
 
@@ -20,5 +22,9 @@ private:
     int cellW;
 
     int cellH;
+
+    wxDECLARE_EVENT_TABLE();
+    
+    
 };
 
