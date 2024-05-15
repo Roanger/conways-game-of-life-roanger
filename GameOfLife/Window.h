@@ -9,7 +9,7 @@ private:
 
     std::vector<std::vector<bool>> _gameBoard;
 
-    int _gridSize = 200;
+    int _gridSize = 15;
    
 public:
 

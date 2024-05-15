@@ -87,7 +87,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 	gc->SetPen(*wxBLACK_PEN);
 
-	gc->SetBrush(*wxWHITE_BRUSH);
+	//gc->SetBrush(*wxWHITE_BRUSH); this has been moved down 
 	//1.9 calculate the size based on the panel
 	int windowW, windowH;
 	//use GetSize to find the width and height from wxWindow
@@ -105,6 +105,11 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 			float x = j * this->cellW;
 
 			float y = i * this->cellH;
+
+			if (_gameBoard[i][j])//set the brush based on the gameboard.
+				gc->SetBrush(*wxBLUE_BRUSH);
+			else
+				gc->SetBrush(*wxWHITE_BRUSH);
 
 			gc->DrawRectangle(x, y, this->cellW, this->cellH);
 		}
