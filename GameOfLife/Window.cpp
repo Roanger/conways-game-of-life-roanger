@@ -12,13 +12,15 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0,0), wxS
 
 	wxBoxSizer* _sizer = new wxBoxSizer(wxVERTICAL);
 
-	DrawingPanel* drawingPanel = new DrawingPanel(this, wxSize());
+	DrawingPanel* drawingPanel = new DrawingPanel(this, wxSize(), _gameBoard);//omg _gameboard in here was my issue.
 
 	_sizer->Add(drawingPanel, 1, wxEXPAND | wxALL);
 
 	SetSizer(_sizer);
 
 	Layout();
+
+	initializeGrid();
 
 	
 	
@@ -33,6 +35,16 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 
 	_event.Skip();
 
+}
+
+void Window::initializeGrid()
+{
+	_gameBoard.resize(_gridSize);
+
+	for (auto& row : _gameBoard)
+	{
+		row.resize(_gridSize);
+	}
 }
 
 Window::~Window()

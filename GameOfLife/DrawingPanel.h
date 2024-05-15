@@ -5,11 +5,17 @@ class DrawingPanel :
 {
 public:
 
-    DrawingPanel(wxWindow* window, wxSize size);
+    DrawingPanel(wxWindow* window, wxSize size, std::vector<std::vector<bool>>& gameBoardRef);
 
     ~DrawingPanel();
 
     void SetSize(const wxSize& _size);
+
+    void setGridsize(int _newSize);
+
+    explicit DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef);
+
+    void OnMouseUp(wxMouseEvent& _event);
 
 private:
 
@@ -22,6 +28,10 @@ private:
     int cellW;
 
     int cellH;
+
+    int _gridSize = 15;
+
+    std::vector<std::vector<bool>>& _gameBoard;
 
     wxDECLARE_EVENT_TABLE();
     
