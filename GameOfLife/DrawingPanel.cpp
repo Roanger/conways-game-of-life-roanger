@@ -3,7 +3,8 @@
 #include "wx/dcbuffer.h"
 
 wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
-EVT_PAINT(DrawingPanel::OnPaint)
+	EVT_PAINT(DrawingPanel::OnPaint)
+	EVT_LEFT_UP(DrawingPanel::OnMouseUp)
 wxEND_EVENT_TABLE()
 
 
@@ -12,11 +13,6 @@ DrawingPanel::DrawingPanel(wxWindow* window, wxSize size, std::vector<std::vecto
 	: wxPanel(window, wxID_ANY, wxPoint(0, 0), size), gridX(15), gridY(15), cellW(), cellH(), _gameBoard(gameBoardRef)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
-
-	this->Bind(wxEVT_PAINT, &DrawingPanel::OnPaint, this);
-
-	this->Bind(wxEVT_LEFT_UP, &DrawingPanel::OnMouseUp, this);
-	
 }
 
 DrawingPanel::~DrawingPanel()
