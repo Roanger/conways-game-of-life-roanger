@@ -12,31 +12,42 @@ class Window :
 {
 private:
 
-    std::vector<std::vector<bool>> _gameBoard;
+    int _timerInt = 50;
 
-    std::vector<std::vector<bool>> _sandbox;
-
-    int _gridSize = 15;
-
-    void UpdateStatusText();//method for status
-
-    void initializeGrid();
+    int _gridSize = 30;
 
     int _generationCount;
 
     int _livingCellCount;
 
+    bool _isRunning;
+
+    std::vector<std::vector<bool>> _gameBoard;
+
+    std::vector<std::vector<bool>> _sandbox;
+
     wxStatusBar* _statusBar;
 
     wxToolBar* _toolbar;
 
+    wxTimer* _timer;
+
+    wxBoxSizer* _sizer;
+
     DrawingPanel* _drawingPanel;//ive added this back in attempt to fix setSize 
+
+    void UpdateStatusText();//method for status
+
+    void initializeGrid();
+
    
 public:
 
     Window();
 
     ~Window();
+
+    void OnTimer(wxTimerEvent& _event);
 
     void OnSizeChange(wxSizeEvent& _event);
 

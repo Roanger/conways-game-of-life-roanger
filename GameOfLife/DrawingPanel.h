@@ -7,15 +7,15 @@ private:
 
     void OnPaint(wxPaintEvent& _Paint);
     //added x,y and cell for 1.8
+    // Removing gridx,y allowed me to call setsize properly!
     //int gridX;
-
     //int gridY;
     //added cellW and cellH for 1.9 and deleted cell
     int cellW;
 
     int cellH;
 
-    int _gridSize = 15;
+    int _gridSize = 30;
 
     std::vector<std::vector<bool>>& _gameBoard;
     

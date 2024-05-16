@@ -7,6 +7,7 @@ EVT_MENU(10001, Window::OnPlay)
 EVT_MENU(10002, Window::OnPause)
 EVT_MENU(10003, Window::OnNext)
 EVT_MENU(10004, Window::OnTrash)
+EVT_TIMER(10001, Window::OnTimer)
 wxEND_EVENT_TABLE()
 
 //set window size back to 200 x 200 for 1.8
@@ -34,11 +35,15 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 
 	_statusBar->SetFieldsCount(2);
 
+	_timer = new wxTimer(this, 10001);
+
+	_timer->Start(_timerInt);
+
 	UpdateStatusText();
 
 	_toolbar->Realize();
 
-	wxBoxSizer* _sizer = new wxBoxSizer(wxVERTICAL);
+	_sizer = new wxBoxSizer(wxVERTICAL);
 
 	_drawingPanel = new DrawingPanel(this, wxSize(), _gameBoard);//omg _gameboard in here was my issue.
 
@@ -55,7 +60,7 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 {
 	if (_drawingPanel)
 	{
-		SetSize(_event.GetSize());//calling this with _drawingpanel-> still breaks my game
+		_drawingPanel->SetSize(_event.GetSize());//It works now!!!
 
 		Refresh();
 	}
@@ -86,10 +91,27 @@ void Window::UpdateStatusText()
 
 void Window::OnPlay(wxCommandEvent& _event)
 {
+	_isRunning = true;
+	_timer->Start(_timerInt);
 }
 
 void Window::OnPause(wxCommandEvent& _event)
 {
+	_isRunning = false;
+}
+
+void Window::OnTimer(wxTimerEvent& _event)
+{
+	if (_isRunning)
+	{
+		NextGeneration();
+
+		_generationCount++;//increment the generation
+
+		UpdateStatusText();
+		
+		Refresh();
+	}
 }
 
 void Window::OnNext(wxCommandEvent& _event)
@@ -101,12 +123,27 @@ void Window::OnNext(wxCommandEvent& _event)
 
 void Window::OnTrash(wxCommandEvent& _event)
 {
-}
+	// Clear the entire game board
+	for (int row = 0; row < _gameBoard.size(); row++)
+	{
+		for (int col = 0; col < _gameBoard[0].size(); col++)
+		{
+			_gameBoard[row][col] = false;
+		}
+	}
+	_livingCellCount = 0;// Reset living cell count and generation count
+	_generationCount = 0;
 
+	wxString statusText = wxString::Format("Living Cells: %d", _livingCellCount);// Update status bar text
+	_statusBar->SetStatusText(statusText, 1);
+	wxString _generationText = wxString::Format("Generations: %d", _generationCount);
+	_statusBar->SetStatusText(_generationText, 0);
+	Refresh();
+}
 
 int Window::CountNeighbors(int _row, int _col)
 {
-	int count = 0;//This was shown in the lecture but it wasnt working quite right for me. 
+	int count = 0;//This was shown in the lecture but it wasnt working quite right for me.
 
 	for (int i = _row - 1; i <= _row + 1; i++)// Check neighbors within the specified range
 	{
@@ -122,12 +159,12 @@ int Window::CountNeighbors(int _row, int _col)
 			}
 		}
 	}
+	
 
-
-	return count;	
+	return count;
 }
 
-void Window::NextGeneration() 
+void Window::NextGeneration()
 {
 	int Row = _gameBoard.size();
 
@@ -169,7 +206,6 @@ void Window::NextGeneration()
 
 	Refresh();
 }
-
 
 Window::~Window()
 {

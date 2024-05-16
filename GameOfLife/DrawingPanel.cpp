@@ -20,7 +20,7 @@ DrawingPanel::~DrawingPanel()
 
 }
 
-void DrawingPanel::SetSize(const wxSize& _Size)//when this method is called it breaks my game
+void DrawingPanel::SetSize(const wxSize& _Size)
 {
 	wxPanel::SetSize(_Size);
 
