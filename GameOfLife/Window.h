@@ -2,6 +2,11 @@
 #include "wx/wx.h"
 #include "DrawingPanel.h"
 #include <vector>
+#include "play.xpm"
+#include "pause.xpm"
+#include "next.xpm"
+#include "trash.xpm"
+
 class Window :
     public wxFrame
 {
@@ -11,7 +16,19 @@ private:
 
     int _gridSize = 15;
 
+    void UpdateStatusText();//method for status
+
+    void initializeGrid();
+
+    int _generationCount;
+
+    int _livingCellCount;
+
     wxStatusBar* _statusBar;
+
+    wxToolBar* _toolbar;
+
+    DrawingPanel* _drawingPanel;//ive added this back in attempt to fix setSize 
    
 public:
 
@@ -21,15 +38,13 @@ public:
 
     void OnSizeChange(wxSizeEvent& _event);
 
-    void initializeGrid();
+    void OnPlay(wxCommandEvent& event);
 
-    void UpdateStatusText();//method for status
+    void OnPause(wxCommandEvent& event);
 
-    int _generationCount;
+    void OnNext(wxCommandEvent& event);
 
-    int _livingCellCount;
-
-    
+    void OnTrash(wxCommandEvent& event);
 
     wxDECLARE_EVENT_TABLE();
     

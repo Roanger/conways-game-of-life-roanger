@@ -20,11 +20,12 @@ DrawingPanel::~DrawingPanel()
 
 }
 
-void DrawingPanel::SetSize(const wxSize& _Size)
+void DrawingPanel::SetSize(const wxSize& _Size)//when this method is called it breaks my game
 {
 	wxPanel::SetSize(_Size);
 
 	Refresh();
+
 }
 
 void DrawingPanel::setGridsize(int _newSize)
