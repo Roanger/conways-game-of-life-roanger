@@ -60,7 +60,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
 
 	if (_row >= 0 && _row < _gridSize && _col >= 0 && _col < _gridSize) 
 	{
-		_gameBoard[_row][_col] = !_gameBoard[_row][_col];//i think that this will turn on/off a tile
+		_gameBoard[_row][_col] = !_gameBoard[_row][_col];//it works!
 
 		Refresh();
 	}
@@ -93,7 +93,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	this->cellH = windowH / gridY;
 
 
-	//im sure we will build on this later but i get my grid for now
+	
 	for (int i = 0; i < gridY; i++)
 	{
 		for (int j = 0; j < gridX; j++)

@@ -10,6 +10,8 @@ private:
     std::vector<std::vector<bool>> _gameBoard;
 
     int _gridSize = 15;
+
+    wxStatusBar* _statusBar;
    
 public:
 
@@ -20,6 +22,14 @@ public:
     void OnSizeChange(wxSizeEvent& _event);
 
     void initializeGrid();
+
+    void UpdateStatusText();//method for status
+
+    int _generationCount;
+
+    int _livingCellCount;
+
+    
 
     wxDECLARE_EVENT_TABLE();
     
