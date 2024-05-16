@@ -10,7 +10,7 @@ wxEND_EVENT_TABLE()
 
 //adding the vector of vectors in here had me worried but it allowed me to initialize everything.
 DrawingPanel::DrawingPanel(wxWindow* window, wxSize size, std::vector<std::vector<bool>>& gameBoardRef)
-	: wxPanel(window, wxID_ANY, wxPoint(0, 0), size), gridX(15), gridY(15), cellW(), cellH(), _gameBoard(gameBoardRef)
+	: wxPanel(window, wxID_ANY, wxPoint(0, 0), size), cellW(), cellH(), _gameBoard(gameBoardRef)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 }
@@ -88,14 +88,14 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	//use GetSize to find the width and height from wxWindow
 	GetSize(&windowW, &windowH);
 
-	this->cellW = windowW / gridX;
-	this->cellH = windowH / gridY;
+	this->cellW = windowW / _gridSize;
+	this->cellH = windowH / _gridSize;
 
 
 	
-	for (int i = 0; i < gridY; i++)
+	for (int i = 0; i < _gridSize; i++)
 	{
-		for (int j = 0; j < gridX; j++)
+		for (int j = 0; j < _gridSize; j++)
 		{
 			float x = j * this->cellW;
 

@@ -7,9 +7,9 @@ private:
 
     void OnPaint(wxPaintEvent& _Paint);
     //added x,y and cell for 1.8
-    int gridX;
+    //int gridX;
 
-    int gridY;
+    //int gridY;
     //added cellW and cellH for 1.9 and deleted cell
     int cellW;
 

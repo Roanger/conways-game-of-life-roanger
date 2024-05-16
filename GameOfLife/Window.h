@@ -14,6 +14,8 @@ private:
 
     std::vector<std::vector<bool>> _gameBoard;
 
+    std::vector<std::vector<bool>> _sandbox;
+
     int _gridSize = 15;
 
     void UpdateStatusText();//method for status
@@ -48,8 +50,9 @@ public:
 
     int CountNeighbors(int _row, int _col);
 
+    void NextGeneration();
+
     wxDECLARE_EVENT_TABLE();
-    
     
     
     

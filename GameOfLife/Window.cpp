@@ -94,7 +94,9 @@ void Window::OnPause(wxCommandEvent& _event)
 
 void Window::OnNext(wxCommandEvent& _event)
 {
-	CountNeighbors(0, 0);
+	NextGeneration();
+
+	Refresh();
 }
 
 void Window::OnTrash(wxCommandEvent& _event)
@@ -102,35 +104,72 @@ void Window::OnTrash(wxCommandEvent& _event)
 }
 
 
-int Window::CountNeighbors( int _row, int _col)
+int Window::CountNeighbors(int _row, int _col)
 {
-	int count = 0;//This was shown in the lecture
+	int count = 0;//This was shown in the lecture but it wasnt working quite right for me. 
 
-	// Check neighbors within the specified range
-	for (int i = -1; i < 2; i++)
+	for (int i = _row - 1; i <= _row + 1; i++)// Check neighbors within the specified range
 	{
-		for (int j = -1; j < 2; j++)
+		for (int j = _col - 1; j <= _col + 1; j++)
 		{
-			int cellA = _row + i;
-			int cellB = _col + j;
-			// dont count the cell itself
-			if (i == _row && j == _col)
+			if (i == _row && j == _col)// Skip the cell itself
 				continue;
 
-			if (cellA == -1 || cellB == -1) { continue; }
-
-			if (cellA >= _gridSize || cellB >= _gridSize) { continue; }
+			if (i >= 0 && i < _gridSize && j >= 0 && j < _gridSize)
 			{
-				if (_gameBoard[cellA][cellB])
+				if (_gameBoard[i][j])
 					count++;
 			}
 		}
 	}
 
-	return count;
 
-	
+	return count;	
 }
+
+void Window::NextGeneration() 
+{
+	int Row = _gameBoard.size();
+
+	int Col = _gameBoard[0].size();
+
+	_sandbox.resize(Row, std::vector<bool>(Col, false));// Resize the sandbox to match the game board
+
+	int livingCells = 0; // Counter for living cells
+
+	for (int row = 0; row < Row; row++)
+	{
+		for (int col = 0; col < Col; col++)
+		{
+			int neighbors = CountNeighbors(row, col);
+
+			if (_gameBoard[row][col])
+			{
+				// Living cell rules
+				if (neighbors < 2 || neighbors > 3)
+					_sandbox[row][col] = false; // Dies
+				else
+					_sandbox[row][col] = true; // Survives
+			}
+			else
+			{
+				// Dead cell rules
+				if (neighbors == 3)
+					_sandbox[row][col] = true; // Becomes alive
+			}
+
+			if (_sandbox[row][col])
+				livingCells++;
+		}
+	}
+	_gameBoard.swap(_sandbox);// Move data from sandbox back to game board
+
+	wxString statusText = wxString::Format("Living Cells: %d", livingCells);// Update status bar text with livingCells count
+	_statusBar->SetStatusText(statusText, 1);
+
+	Refresh();
+}
+
 
 Window::~Window()
 {
