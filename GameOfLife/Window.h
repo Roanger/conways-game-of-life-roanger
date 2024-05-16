@@ -38,13 +38,15 @@ public:
 
     void OnSizeChange(wxSizeEvent& _event);
 
-    void OnPlay(wxCommandEvent& event);
+    void OnPlay(wxCommandEvent& _event);
 
-    void OnPause(wxCommandEvent& event);
+    void OnPause(wxCommandEvent& _event);
 
-    void OnNext(wxCommandEvent& event);
+    void OnNext(wxCommandEvent& _event);
 
-    void OnTrash(wxCommandEvent& event);
+    void OnTrash(wxCommandEvent& _event);
+
+    int CountNeighbors(int _row, int _col);
 
     wxDECLARE_EVENT_TABLE();
     

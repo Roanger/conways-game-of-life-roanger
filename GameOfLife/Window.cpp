@@ -84,20 +84,52 @@ void Window::UpdateStatusText()
 	_statusBar->SetStatusText(livingCellText, 1);
 }
 
-void Window::OnPlay(wxCommandEvent& event)
+void Window::OnPlay(wxCommandEvent& _event)
 {
 }
 
-void Window::OnPause(wxCommandEvent& event)
+void Window::OnPause(wxCommandEvent& _event)
 {
 }
 
-void Window::OnNext(wxCommandEvent& event)
+void Window::OnNext(wxCommandEvent& _event)
+{
+	CountNeighbors(0, 0);
+}
+
+void Window::OnTrash(wxCommandEvent& _event)
 {
 }
 
-void Window::OnTrash(wxCommandEvent& event)
+
+int Window::CountNeighbors( int _row, int _col)
 {
+	int count = 0;//This was shown in the lecture
+
+	// Check neighbors within the specified range
+	for (int i = -1; i < 2; i++)
+	{
+		for (int j = -1; j < 2; j++)
+		{
+			int cellA = _row + i;
+			int cellB = _col + j;
+			// dont count the cell itself
+			if (i == _row && j == _col)
+				continue;
+
+			if (cellA == -1 || cellB == -1) { continue; }
+
+			if (cellA >= _gridSize || cellB >= _gridSize) { continue; }
+			{
+				if (_gameBoard[cellA][cellB])
+					count++;
+			}
+		}
+	}
+
+	return count;
+
+	
 }
 
 Window::~Window()

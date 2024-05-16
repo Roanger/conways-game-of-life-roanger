@@ -67,8 +67,6 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
 	}
 }
 
-
-
 void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 {
 	wxAutoBufferedPaintDC dc(this);
