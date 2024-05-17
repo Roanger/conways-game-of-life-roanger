@@ -114,8 +114,6 @@ void Window::OnTimer(wxTimerEvent& _event)
 
 		_generationCount++;//increment the generation
 
-		//UpdateStatusText();
-
 		Refresh();
 	}
 }
