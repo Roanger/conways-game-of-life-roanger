@@ -71,8 +71,13 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 void Window::initializeGrid()//initialise the grid
 {
 	_gameBoard.resize(_gridSize);
-
+	_sandbox.resize(_gridSize);
 	for (auto& row : _gameBoard)
+	{
+		row.resize(_gridSize);
+	}
+
+	for (auto& row : _sandbox)
 	{
 		row.resize(_gridSize);
 	}
@@ -83,7 +88,7 @@ void Window::UpdateStatusText()
 	wxString generationText = wxString::Format("Generations: %d", _generationCount);
 
 	wxString livingCellText = wxString::Format("Living Cells: %d", _livingCellCount);
-
+	//_statusBar->SetStatusText(generationText + " \t" + livingCellText);
 	_statusBar->SetStatusText(generationText, 0); //setting text
 
 	_statusBar->SetStatusText(livingCellText, 1);
@@ -98,6 +103,7 @@ void Window::OnPlay(wxCommandEvent& _event)
 void Window::OnPause(wxCommandEvent& _event)
 {
 	_isRunning = false;
+	_timer->Stop();
 }
 
 void Window::OnTimer(wxTimerEvent& _event)
@@ -108,8 +114,8 @@ void Window::OnTimer(wxTimerEvent& _event)
 
 		_generationCount++;//increment the generation
 
-		UpdateStatusText();
-		
+		//UpdateStatusText();
+
 		Refresh();
 	}
 }
@@ -134,10 +140,12 @@ void Window::OnTrash(wxCommandEvent& _event)
 	_livingCellCount = 0;// Reset living cell count and generation count
 	_generationCount = 0;
 
-	wxString statusText = wxString::Format("Living Cells: %d", _livingCellCount);// Update status bar text
-	_statusBar->SetStatusText(statusText, 1);
+	wxString _livingCellText = wxString::Format("Living Cells: %d", _livingCellCount);// Update status bar text
+	_statusBar->SetStatusText(_livingCellText, 1);
 	wxString _generationText = wxString::Format("Generations: %d", _generationCount);
 	_statusBar->SetStatusText(_generationText, 0);
+
+	_timer->Stop();
 	Refresh();
 }
 
@@ -145,38 +153,42 @@ int Window::CountNeighbors(int _row, int _col)
 {
 	int count = 0;//This was shown in the lecture but it wasnt working quite right for me.
 
-	for (int i = _row - 1; i <= _row + 1; i++)// Check neighbors within the specified range
+	for (int i =  - 1; i <=  1; i++)// Check neighbors within the specified range
 	{
-		for (int j = _col - 1; j <= _col + 1; j++)
+		for (int j =  - 1; j <= 1; j++)
 		{
-			if (i == _row && j == _col)// Skip the cell itself
+			if (i == 0 && j == 0)
 				continue;
-
-			if (i >= 0 && i < _gridSize && j >= 0 && j < _gridSize)
+			if (i + _row >= 0 && i + _row < _gridSize && j + _col >= 0 && j + _col < _gridSize)
 			{
-				if (_gameBoard[i][j])
+				if (_gameBoard[i + _row][j + _col])
 					count++;
 			}
 		}
 	}
-	
 
 	return count;
 }
 
 void Window::NextGeneration()
 {
-	int Row = _gameBoard.size();
+	int _Row = _gameBoard.size();
 
-	int Col = _gameBoard[0].size();
+	int _Col = _gameBoard[0].size();
 
-	_sandbox.resize(Row, std::vector<bool>(Col, false));// Resize the sandbox to match the game board
-
+	//_sandbox.resize(_Row, std::vector<bool>(_Col, false));// Resize the sandbox to match the game board
+	for (int row = 0; row < _Row; row++)
+	{
+		for (int col = 0; col < _Col; col++)
+		{
+			_sandbox[row][col] = false;
+		}
+	}
 	int livingCells = 0; // Counter for living cells
 
-	for (int row = 0; row < Row; row++)
+	for (int row = 0; row < _Row; row++)
 	{
-		for (int col = 0; col < Col; col++)
+		for (int col = 0; col < _Col; col++)
 		{
 			int neighbors = CountNeighbors(row, col);
 
@@ -195,15 +207,16 @@ void Window::NextGeneration()
 					_sandbox[row][col] = true; // Becomes alive
 			}
 
-			if (_sandbox[row][col])
-				livingCells++;
+				if (_sandbox[row][col])
+					livingCells++;
 		}
 	}
-	_gameBoard.swap(_sandbox);// Move data from sandbox back to game board
-
+	//_gameBoard.swap(_sandbox);// Move data from sandbox back to game board
+	std::swap(_sandbox, _gameBoard);
+	UpdateStatusText();
 	wxString statusText = wxString::Format("Living Cells: %d", livingCells);// Update status bar text with livingCells count
 	_statusBar->SetStatusText(statusText, 1);
-
+	
 	Refresh();
 }
 

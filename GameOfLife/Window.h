@@ -12,9 +12,9 @@ class Window :
 {
 private:
 
-    int _timerInt = 50;
+    int _timerInt = 100;
 
-    int _gridSize = 30;
+    int _gridSize = 15;
 
     int _generationCount;
 

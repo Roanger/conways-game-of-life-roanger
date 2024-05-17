@@ -15,7 +15,7 @@ private:
 
     int cellH;
 
-    int _gridSize = 30;
+    int _gridSize = 15;
 
     std::vector<std::vector<bool>>& _gameBoard;
     
