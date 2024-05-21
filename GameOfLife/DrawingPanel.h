@@ -1,21 +1,22 @@
 #pragma once
 #include "wx/wx.h"
+#include "Window.h"
+#include "Settings.h"
+
 class DrawingPanel :
     public wxPanel
 {
 private:
 
     void OnPaint(wxPaintEvent& _Paint);
-    //added x,y and cell for 1.8
-    // Removing gridx,y allowed me to call setsize properly!
-    //int gridX;
-    //int gridY;
-    //added cellW and cellH for 1.9 and deleted cell
+    
     int cellW;
 
     int cellH;
 
-    int _gridSize = 15;
+    int _gridSize = settingsPtr->GridSize;
+
+    Settings* settingsPtr;
 
     std::vector<std::vector<bool>>& _gameBoard;
     
@@ -28,6 +29,9 @@ public:
     void SetSize(const wxSize& _size);
 
     void setGridsize(int _newSize);
+
+    void setSettings(Settings* _setting);
+
 
     explicit DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef);
 

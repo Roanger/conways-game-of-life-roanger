@@ -138,6 +138,7 @@
   <ItemGroup>
     <ClInclude Include="App.h" />
     <ClInclude Include="DrawingPanel.h" />
+    <ClInclude Include="Settings.h" />
     <ClInclude Include="Window.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

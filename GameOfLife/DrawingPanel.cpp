@@ -1,10 +1,11 @@
 #include "DrawingPanel.h"
 #include "wx/graphics.h"
 #include "wx/dcbuffer.h"
+#include "Window.h"
 
 wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
-	EVT_PAINT(DrawingPanel::OnPaint)
-	EVT_LEFT_UP(DrawingPanel::OnMouseUp)
+EVT_PAINT(DrawingPanel::OnPaint)
+EVT_LEFT_UP(DrawingPanel::OnMouseUp)
 wxEND_EVENT_TABLE()
 
 
@@ -31,6 +32,11 @@ void DrawingPanel::SetSize(const wxSize& _Size)
 void DrawingPanel::setGridsize(int _newSize)
 {
 	_gridSize = _newSize;
+}
+
+void DrawingPanel::setSettings(Settings* _settings)
+{
+	settingsPtr = _settings;
 }
 
 DrawingPanel::DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef) : _gameBoard(gameBoardRef)
@@ -106,7 +112,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 			else
 				gc->SetBrush(*wxWHITE_BRUSH);
 
-			gc->DrawRectangle(x, y, this->cellW, this->cellH);
+			gc->DrawRoundedRectangle(x, y, this->cellW, this->cellH, 2);
 		}
 	}
 
