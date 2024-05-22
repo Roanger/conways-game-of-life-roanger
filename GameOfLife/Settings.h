@@ -2,9 +2,9 @@
 #include "wx/wx.h"
 
 struct Settings {
-	int GridSize = 50;
+	int _gridSize = 50;
 
-	int interval = 50;
+	int _timerInt = 50;
 
 	int LivingCells;
 

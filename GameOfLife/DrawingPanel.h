@@ -1,42 +1,35 @@
 #pragma once
 #include "wx/wx.h"
-#include "Window.h"
 #include "Settings.h"
 
 class DrawingPanel :
-    public wxPanel
+	public wxPanel
 {
 private:
 
-    void OnPaint(wxPaintEvent& _Paint);
-    
-    int cellW;
+	void OnPaint(wxPaintEvent& _Paint);
 
-    int cellH;
+	int cellW;
 
-    int _gridSize = settingsPtr->GridSize;
+	int cellH;
 
-    Settings* settingsPtr;
+	Settings* settingsPtr;
 
-    std::vector<std::vector<bool>>& _gameBoard;
-    
+	std::vector<std::vector<bool>>& _gameBoard;
+
 public:
 
-    DrawingPanel(wxWindow* window, wxSize size, std::vector<std::vector<bool>>& gameBoardRef);
+	DrawingPanel(wxWindow* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef);
 
-    ~DrawingPanel();
+	~DrawingPanel();
 
-    void SetSize(const wxSize& _size);
+	void SetSize(const wxSize& _size);
 
-    void setGridsize(int _newSize);
+	void setGridsize(int _newSize);
 
-    void setSettings(Settings* _setting);
+	explicit DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef);
 
+	void OnMouseUp(wxMouseEvent& _event);
 
-    explicit DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef);
-
-    void OnMouseUp(wxMouseEvent& _event);
-
-    wxDECLARE_EVENT_TABLE();
+	wxDECLARE_EVENT_TABLE();
 };
-

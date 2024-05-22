@@ -1,5 +1,4 @@
 #include "Window.h"
-#include "DrawingPanel.h"
 
 wxBEGIN_EVENT_TABLE(Window, wxFrame)
 EVT_SIZE(Window::OnSizeChange)
@@ -37,7 +36,7 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 
 	_timer = new wxTimer(this, 10001);
 
-	_timer->Start(_timerInt);
+	_timer->Start(gameSettings._timerInt);
 
 	UpdateStatusText();
 
@@ -45,9 +44,7 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 
 	_sizer = new wxBoxSizer(wxVERTICAL);
 
-	SetDrawingPanelSettings();
-
-	_drawingPanel = new DrawingPanel(this, wxSize(), _gameBoard);//omg _gameboard in here was my issue.
+	_drawingPanel = new DrawingPanel(this, wxSize(), &gameSettings, _gameBoard);//omg _gameboard in here was my issue.
 
 	_sizer->Add(_drawingPanel, 1, wxEXPAND | wxALL);
 
@@ -69,26 +66,18 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 	_event.Skip();
 }
 
-void Window::SetDrawingPanelSettings()
-{
-	if (_drawingPanel)
-	{
-		_drawingPanel->setSettings(&gameSettings);
-	}
-}
-
 void Window::initializeGrid()//initialise the grid
 {
-	_gameBoard.resize(_gridSize);
-	_sandbox.resize(_gridSize);
+	_gameBoard.resize(gameSettings._gridSize);
+	_sandbox.resize(gameSettings._gridSize);
 	for (auto& row : _gameBoard)
 	{
-		row.resize(_gridSize);
+		row.resize(gameSettings._gridSize);
 	}
 
 	for (auto& row : _sandbox)
 	{
-		row.resize(_gridSize);
+		row.resize(gameSettings._gridSize);
 	}
 }
 
@@ -106,7 +95,7 @@ void Window::UpdateStatusText()
 void Window::OnPlay(wxCommandEvent& _event)
 {
 	_isRunning = true;
-	_timer->Start(_timerInt);
+	_timer->Start(gameSettings._timerInt);
 }
 
 void Window::OnPause(wxCommandEvent& _event)
@@ -166,7 +155,7 @@ int Window::CountNeighbors(int _row, int _col)
 		{
 			if (i == 0 && j == 0)
 				continue;
-			if (i + _row >= 0 && i + _row < _gridSize && j + _col >= 0 && j + _col < _gridSize)
+			if (i + _row >= 0 && i + _row < gameSettings._gridSize && j + _col >= 0 && j + _col < gameSettings._gridSize)
 			{
 				if (_gameBoard[i + _row][j + _col])
 					count++;

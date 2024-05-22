@@ -6,20 +6,15 @@
 #include "pause.xpm"
 #include "next.xpm"
 #include "trash.xpm"
-#include "Settings.h"
 
 class Window :
 	public wxFrame
 {
 private:
 
-	int _timerInt = 50;
-
 	int _generationCount;
 
 	int _livingCellCount;
-
-	int _gridSize = gameSettings.GridSize;
 
 	bool _isRunning;
 
@@ -48,8 +43,6 @@ public:
 	Window();
 
 	~Window();
-
-	void SetDrawingPanelSettings();
 
 	void OnTimer(wxTimerEvent& _event);
 
