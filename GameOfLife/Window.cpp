@@ -7,11 +7,22 @@ EVT_MENU(10002, Window::OnPause)
 EVT_MENU(10003, Window::OnNext)
 EVT_MENU(10004, Window::OnTrash)
 EVT_TIMER(10001, Window::OnTimer)
+EVT_MENU(wxID_ANY, Window::OnMenuOption)
 wxEND_EVENT_TABLE()
 
 //set window size back to 200 x 200 for 1.8
 Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wxSize(700, 700))
 {
+	_menuBar = new wxMenuBar;
+
+	_optionsMenu = new wxMenu;
+
+	_optionsMenu->Append(wxID_ANY, "Settings");
+
+	_menuBar->Append(_optionsMenu, "Options");
+
+	SetMenuBar(_menuBar);
+
 	_toolbar = CreateToolBar();
 
 	wxBitmap playIcon(play_xpm);
@@ -143,6 +154,18 @@ void Window::OnTrash(wxCommandEvent& _event)
 
 	_timer->Stop();
 	Refresh();
+}
+
+void Window::OnMenuOption(wxCommandEvent& event)
+{
+	// Create an instance of the SettingsDialog
+	_settingsDialog = new SettingsDialog(this, &gameSettings);
+
+	// Show the dialog
+	_settingsDialog->ShowModal();
+
+	// Clean up the dialog
+	//_settingsDialog->Destroy();
 }
 
 int Window::CountNeighbors(int _row, int _col)

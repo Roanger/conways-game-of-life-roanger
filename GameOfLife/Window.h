@@ -6,6 +6,7 @@
 #include "pause.xpm"
 #include "next.xpm"
 #include "trash.xpm"
+#include "SettingsDialog.h"
 
 class Window :
 	public wxFrame
@@ -22,6 +23,10 @@ private:
 
 	std::vector<std::vector<bool>> _sandbox;
 
+	wxMenuBar* _menuBar;
+
+	wxMenu* _optionsMenu;
+
 	wxStatusBar* _statusBar;
 
 	wxToolBar* _toolbar;
@@ -31,6 +36,8 @@ private:
 	wxBoxSizer* _sizer;
 
 	DrawingPanel* _drawingPanel;
+
+	SettingsDialog* _settingsDialog;
 
 	Settings gameSettings;
 
@@ -55,6 +62,8 @@ public:
 	void OnNext(wxCommandEvent& _event);
 
 	void OnTrash(wxCommandEvent& _event);
+
+	void OnMenuOption(wxCommandEvent& event);
 
 	int CountNeighbors(int _row, int _col);
 

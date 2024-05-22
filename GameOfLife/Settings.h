@@ -2,61 +2,59 @@
 #include "wx/wx.h"
 
 struct Settings {
-	int _gridSize = 50;
+	int _gridSize = 40;
 
-	int _timerInt = 50;
+	int _timerInt = 40;
 
-	int LivingCells;
+	unsigned int LivingRed = 128;
 
-	int DeadCells;
+	unsigned int LivingGreen = 128;
 
-	unsigned int Red = 128;
+	unsigned int LivingBlue = 128;
 
-	unsigned int Green = 128;
+	unsigned int LivingAlpha = 255;
 
-	unsigned int Blue = 128;
+	// Dead cell color
+	unsigned int DeadRed = 255;
 
-	unsigned int Alpha = 255;
+	unsigned int DeadGreen = 255;
 
-	void SetColor(wxColor color)
+	unsigned int DeadBlue = 255;
+
+	unsigned int DeadAlpha = 255;
+
+	wxColor GetLivingColor()
 	{
-		Red = color.GetRed();
+		wxColor color(LivingRed, LivingGreen, LivingBlue, LivingAlpha);
 
-		Green = color.GetGreen();
-
-		Blue = color.GetBlue();
-
-		Alpha = color.GetAlpha();
+		return color;
 	}
-
-	wxColor GetColor()
+	wxColor GetDeadColor()
 	{
-		wxColor color(Red,Green,Blue,Alpha);
+		wxColor color(DeadRed, DeadGreen, DeadBlue, DeadAlpha);
 
 		return color;
 	}
 
 	void SetLivingColor(wxColor livingcolor)
 	{
-		Red = livingcolor.GetRed();
+		LivingRed = livingcolor.GetRed();
 
-		Green = livingcolor.GetGreen();
+		LivingGreen = livingcolor.GetGreen();
 
-		Blue = livingcolor.GetBlue();
+		LivingBlue = livingcolor.GetBlue();
 
-		Alpha = livingcolor.GetAlpha();
+		LivingAlpha = livingcolor.GetAlpha();
 	}
 
 	void SetDeadColor(wxColor deadcolor)
 	{
-		Red = deadcolor.GetRed();
+		DeadRed = deadcolor.GetRed();
 
-		Green = deadcolor.GetGreen();
+		DeadGreen = deadcolor.GetGreen();
 
-		Blue = deadcolor.GetBlue();
+		DeadBlue = deadcolor.GetBlue();
 
-		Alpha = deadcolor.GetAlpha();
+		DeadAlpha = deadcolor.GetAlpha();
 	}
-
-
 };

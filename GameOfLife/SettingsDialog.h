@@ -1,0 +1,33 @@
+#pragma once
+#include "wx/wx.h"
+#include "wx/spinctrl.h"
+#include "wx/clrpicker.h"
+#include "Settings.h"
+
+class SettingsDialog :
+	public wxDialog
+{
+private:
+
+	Settings* _settingsPtr;
+
+	wxSpinCtrl* _gridSizeSpinCtrl;
+
+	wxSpinCtrl* _intervalSpinCtrl;
+
+	wxColourPickerCtrl* _livingCellColorCtrl;
+
+	wxColourPickerCtrl* _deadCellColorCtrl;
+
+	void InitializeControls();
+
+	void OnOkButton(wxCommandEvent& event);
+
+	void OnCancelButton(wxCommandEvent& event);
+
+	DECLARE_EVENT_TABLE();
+
+public:
+
+	SettingsDialog(wxWindow* _parent, Settings* _settings);
+};

@@ -99,9 +99,9 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 			float y = i * this->cellH;
 
 			if (_gameBoard[i][j])//set the brush based on the gameboard.
-				gc->SetBrush(*wxBLUE_BRUSH);
+				gc->SetBrush(wxBrush(settingsPtr->GetLivingColor()));
 			else
-				gc->SetBrush(*wxWHITE_BRUSH);
+				gc->SetBrush(wxBrush(settingsPtr->GetDeadColor()));
 
 			gc->DrawRoundedRectangle(x, y, this->cellW, this->cellH, 2);
 		}
