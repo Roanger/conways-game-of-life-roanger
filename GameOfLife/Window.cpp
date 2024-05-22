@@ -13,6 +13,8 @@ wxEND_EVENT_TABLE()
 //set window size back to 200 x 200 for 1.8
 Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wxSize(700, 700))
 {
+	gameSettings.LoadSettings("settings.bin");
+
 	_menuBar = new wxMenuBar;
 
 	_optionsMenu = new wxMenu;
@@ -165,7 +167,7 @@ void Window::OnMenuOption(wxCommandEvent& event)
 	_settingsDialog->ShowModal();
 
 	// Clean up the dialog
-	//_settingsDialog->Destroy();
+	_settingsDialog->Destroy();
 }
 
 int Window::CountNeighbors(int _row, int _col)

@@ -1,5 +1,6 @@
 #pragma once
 #include "wx/wx.h"
+#include <fstream>
 
 struct Settings {
 	int _gridSize = 40;
@@ -56,5 +57,23 @@ struct Settings {
 		DeadBlue = deadcolor.GetBlue();
 
 		DeadAlpha = deadcolor.GetAlpha();
+	}
+
+	// Save settings to a binary file
+		void SaveSettings(const std::string & filename) const {
+		std::ofstream file(filename, std::ios::out | std::ios::binary);
+		if (file.is_open()) {
+			file.write(reinterpret_cast<const char*>(this), sizeof(Settings));
+			file.close();
+		}
+	}
+
+	// Load settings from a binary file
+	void LoadSettings(const std::string& filename) {
+		std::ifstream file(filename, std::ios::binary | std::ios::in);
+		if (file.is_open()) {
+			file.read(reinterpret_cast<char*>(this), sizeof(Settings));
+			file.close();
+		}
 	}
 };

@@ -58,6 +58,8 @@ void SettingsDialog::OnOkButton(wxCommandEvent& event)
 
 	_settingsPtr->SetDeadColor(_deadCellColorCtrl->GetColour());
 
+	_settingsPtr->SaveSettings("settings.bin");
+
 	EndModal(wxID_OK);
 }
 
