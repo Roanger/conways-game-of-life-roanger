@@ -15,6 +15,8 @@ private:
 
 	wxSpinCtrl* _intervalSpinCtrl;
 
+	wxColourPickerCtrl* _gridColorCtrl;
+
 	wxColourPickerCtrl* _livingCellColorCtrl;
 
 	wxColourPickerCtrl* _deadCellColorCtrl;

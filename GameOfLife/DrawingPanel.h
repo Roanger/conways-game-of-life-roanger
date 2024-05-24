@@ -2,6 +2,7 @@
 #include "wx/wx.h"
 #include "Settings.h"
 
+
 class DrawingPanel :
 	public wxPanel
 {
@@ -15,11 +16,13 @@ private:
 
 	Settings* settingsPtr;
 
+	std::vector<std::vector<int>>& _neighbors;
+
 	std::vector<std::vector<bool>>& _gameBoard;
 
 public:
 
-	DrawingPanel(wxWindow* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef);
+	DrawingPanel(wxWindow* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef, std::vector<std::vector<int>>& _neighbors);
 
 	~DrawingPanel();
 

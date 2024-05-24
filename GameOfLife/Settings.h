@@ -3,9 +3,18 @@
 #include <fstream>
 
 struct Settings {
-	int _gridSize = 40;
+	int _gridSize = 100;
 
 	int _timerInt = 40;
+
+	int row;
+
+	int col;
+
+
+	bool _showNeighborCount = false;
+
+	std::vector<std::vector<int>> neighborCounts;
 
 	unsigned int LivingRed = 128;
 
@@ -15,6 +24,15 @@ struct Settings {
 
 	unsigned int LivingAlpha = 255;
 
+	//Grid color
+	unsigned int GridRed = 0;
+
+	unsigned int GridGreen = 0;
+
+	unsigned int GridBlue = 0;
+
+	unsigned int GridAlpha = 0;
+
 	// Dead cell color
 	unsigned int DeadRed = 255;
 
@@ -23,6 +41,16 @@ struct Settings {
 	unsigned int DeadBlue = 255;
 
 	unsigned int DeadAlpha = 255;
+
+	void InitializeNeighborCounts() 
+	{
+		neighborCounts.resize(_gridSize);
+	}
+
+	void UpdateNeighborCounts(int row, int col,int count) 
+	{
+		neighborCounts[row][col] = count;
+	}
 
 	wxColor GetLivingColor()
 	{
@@ -35,6 +63,18 @@ struct Settings {
 		wxColor color(DeadRed, DeadGreen, DeadBlue, DeadAlpha);
 
 		return color;
+	}
+
+	wxColor GetGridColor()
+	{
+		wxColor color(GridRed, GridGreen, GridBlue, GridAlpha);
+
+		return color;
+	}
+
+	void ToggleNeighborCount() 
+	{
+		_showNeighborCount = !_showNeighborCount;
 	}
 
 	void SetLivingColor(wxColor livingcolor)
@@ -57,6 +97,17 @@ struct Settings {
 		DeadBlue = deadcolor.GetBlue();
 
 		DeadAlpha = deadcolor.GetAlpha();
+	}
+
+	void SetGridColor(wxColor gridcolor)
+	{
+		GridRed = gridcolor.GetRed();
+
+		GridGreen = gridcolor.GetGreen();
+
+		GridBlue = gridcolor.GetBlue();
+
+		GridAlpha = gridcolor.GetAlpha();
 	}
 
 	// Save settings to a binary file

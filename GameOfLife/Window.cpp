@@ -7,7 +7,8 @@ EVT_MENU(10002, Window::OnPause)
 EVT_MENU(10003, Window::OnNext)
 EVT_MENU(10004, Window::OnTrash)
 EVT_TIMER(10001, Window::OnTimer)
-EVT_MENU(wxID_ANY, Window::OnMenuOption)
+EVT_MENU(10100, Window::OnMenuOption)
+EVT_MENU(10200,Window::OnShowNeighborCount)
 wxEND_EVENT_TABLE()
 
 //set window size back to 200 x 200 for 1.8
@@ -18,18 +19,29 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_menuBar = new wxMenuBar;
 
 	_optionsMenu = new wxMenu;
+	_optionsMenu->Append(10100, "Settings");
 
-	_optionsMenu->Append(wxID_ANY, "Settings");
+	_viewMenu = new wxMenu;
+	//_viewMenu->Append(wxID_ANY, "Show Neighbor Count", "", wxITEM_CHECK);
+	_showNeighborCountItem = new wxMenuItem(_viewMenu, 10200, "Show Neighbor Count", "", wxITEM_CHECK);
+	_showNeighborCountItem->SetCheckable(true);
+	_viewMenu->Append(_showNeighborCountItem);
 
-	_menuBar->Append(_optionsMenu, "Options");
+	//SetMenuBar(new wxMenuBar);
 
 	SetMenuBar(_menuBar);
+	_menuBar->Append(_viewMenu, "View");
+	_menuBar->Append(_optionsMenu, "Options");
+
+	
 
 	_toolbar = CreateToolBar();
 
 	wxBitmap playIcon(play_xpm);
 
 	_toolbar->AddTool(10001, wxT("Play"), playIcon, wxT("Start Game"));
+
+	_toolbar->SetToolBitmapSize(wxSize(16, 16));
 
 	wxBitmap pauseIcon(pause_xpm);
 
@@ -45,7 +57,7 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 
 	_statusBar = CreateStatusBar();//create status bar
 
-	_statusBar->SetFieldsCount(2);
+	_statusBar->SetFieldsCount(3);
 
 	_timer = new wxTimer(this, 10001);
 
@@ -57,7 +69,7 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 
 	_sizer = new wxBoxSizer(wxVERTICAL);
 
-	_drawingPanel = new DrawingPanel(this, wxSize(), &gameSettings, _gameBoard);//omg _gameboard in here was my issue.
+	_drawingPanel = new DrawingPanel(this, wxSize(), &gameSettings, _gameBoard, _neighbors);//omg _gameboard in here was my issue.
 
 	_sizer->Add(_drawingPanel, 1, wxEXPAND | wxALL);
 
@@ -83,12 +95,17 @@ void Window::initializeGrid()//initialise the grid
 {
 	_gameBoard.resize(gameSettings._gridSize);
 	_sandbox.resize(gameSettings._gridSize);
+	_neighbors.resize(gameSettings._gridSize);
 	for (auto& row : _gameBoard)
 	{
 		row.resize(gameSettings._gridSize);
 	}
 
 	for (auto& row : _sandbox)
+	{
+		row.resize(gameSettings._gridSize);
+	}
+	for (auto& row : _neighbors)
 	{
 		row.resize(gameSettings._gridSize);
 	}
@@ -99,10 +116,14 @@ void Window::UpdateStatusText()
 	wxString generationText = wxString::Format("Generations: %d", _generationCount);
 
 	wxString livingCellText = wxString::Format("Living Cells: %d", _livingCellCount);
+
+	wxString GameofLifeText = wxString::Format("Game of Life ");
 	//_statusBar->SetStatusText(generationText + " \t" + livingCellText);
-	_statusBar->SetStatusText(generationText, 0); //setting text
+	_statusBar->SetStatusText(generationText, 2); //setting text
 
 	_statusBar->SetStatusText(livingCellText, 1);
+
+	_statusBar->SetStatusText(GameofLifeText, 0);
 }
 
 void Window::OnPlay(wxCommandEvent& _event)
@@ -152,7 +173,7 @@ void Window::OnTrash(wxCommandEvent& _event)
 	wxString _livingCellText = wxString::Format("Living Cells: %d", _livingCellCount);// Update status bar text
 	_statusBar->SetStatusText(_livingCellText, 1);
 	wxString _generationText = wxString::Format("Generations: %d", _generationCount);
-	_statusBar->SetStatusText(_generationText, 0);
+	_statusBar->SetStatusText(_generationText, 2);
 
 	_timer->Stop();
 	Refresh();
@@ -169,6 +190,20 @@ void Window::OnMenuOption(wxCommandEvent& event)
 	// Clean up the dialog
 	_settingsDialog->Destroy();
 }
+
+void Window::OnShowNeighborCount(wxCommandEvent& event)
+{
+	gameSettings.ToggleNeighborCount();
+
+	// Refresh the drawing panel to update the display
+	Refresh();
+
+	// Update the menu item's check state
+	_showNeighborCountItem->Check(gameSettings._showNeighborCount);
+}
+
+
+
 
 int Window::CountNeighbors(int _row, int _col)
 {
@@ -197,7 +232,6 @@ void Window::NextGeneration()
 
 	int _Col = _gameBoard[0].size();
 
-	//_sandbox.resize(_Row, std::vector<bool>(_Col, false));// Resize the sandbox to match the game board
 	for (int row = 0; row < _Row; row++)
 	{
 		for (int col = 0; col < _Col; col++)
@@ -212,7 +246,7 @@ void Window::NextGeneration()
 		for (int col = 0; col < _Col; col++)
 		{
 			int neighbors = CountNeighbors(row, col);
-
+			
 			if (_gameBoard[row][col])
 			{
 				// Living cell rules
@@ -234,6 +268,17 @@ void Window::NextGeneration()
 	}
 	//_gameBoard.swap(_sandbox);// Move data from sandbox back to game board
 	std::swap(_sandbox, _gameBoard);
+
+	for (int row = 0; row < _Row; row++)
+	{
+		for (int col = 0; col < _Col; col++)
+		{
+			int neighbors = CountNeighbors(row, col);
+			_neighbors[row][col] = neighbors;
+			//gameSettings.neighborCounts[row][col] = neighbors;
+		}
+	}
+
 	UpdateStatusText();
 	wxString statusText = wxString::Format("Living Cells: %d", livingCells);// Update status bar text with livingCells count
 	_statusBar->SetStatusText(statusText, 1);

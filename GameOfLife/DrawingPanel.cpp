@@ -8,8 +8,8 @@ EVT_LEFT_UP(DrawingPanel::OnMouseUp)
 wxEND_EVENT_TABLE()
 
 //adding the vector of vectors in here had me worried but it allowed me to initialize everything.
-DrawingPanel::DrawingPanel(wxWindow* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef)
-	: wxPanel(window, wxID_ANY, wxPoint(0, 0), size), cellW(), cellH(), _gameBoard(gameBoardRef)
+DrawingPanel::DrawingPanel(wxWindow* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef, std::vector<std::vector<int>>& _neighbors)
+	: wxPanel(window, wxID_ANY, wxPoint(0, 0), size), cellW(), cellH(), _gameBoard(gameBoardRef), _neighbors(_neighbors)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 
@@ -32,7 +32,7 @@ void DrawingPanel::setGridsize(int _newSize)
 	settingsPtr->_gridSize = _newSize;
 }
 
-DrawingPanel::DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef) : _gameBoard(gameBoardRef)
+DrawingPanel::DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef) : _gameBoard(gameBoardRef), _neighbors(_neighbors)
 {
 	for (int i = 0; i < settingsPtr->_gridSize; i++)
 	{
@@ -78,13 +78,12 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	{
 		return;
 	}
-
+	//gc->SetFont(wxFontInfo(8), *wxRED);
 	gc->SetPen(*wxBLACK_PEN);
+	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
 
-	//gc->SetBrush(*wxWHITE_BRUSH); this has been moved down
-	//1.9 calculate the size based on the panel
 	int windowW, windowH;
-	//use GetSize to find the width and height from wxWindow
+
 	GetSize(&windowW, &windowH);
 
 	this->cellW = windowW / settingsPtr->_gridSize;
@@ -98,12 +97,34 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 			float y = i * this->cellH;
 
-			if (_gameBoard[i][j])//set the brush based on the gameboard.
+			bool _IsAlive = _gameBoard[i][j];
+
+			if (_IsAlive)//set the brush based on the gameboard.
 				gc->SetBrush(wxBrush(settingsPtr->GetLivingColor()));
 			else
 				gc->SetBrush(wxBrush(settingsPtr->GetDeadColor()));
 
 			gc->DrawRoundedRectangle(x, y, this->cellW, this->cellH, 2);
+
+			//wxFontInfo* _info = new wxFontInfo(8);
+
+			if (settingsPtr->_showNeighborCount) {
+				
+				int _neighborCount = _neighbors[i][j]; // Retrieve neighbor count
+
+				wxString countStr = wxString::Format("%d", _neighborCount);
+				wxFont neighborFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
+				gc->SetFont(neighborFont, *wxRED);
+				double _textWidth, _textHeight;
+				gc->GetTextExtent(countStr, &_textWidth, &_textHeight);
+
+				double _textX = x + (this->cellW - _textWidth) / 2;
+				double _textY = y + (this->cellH - _textHeight) / 2;
+				
+				// Render the text
+				
+				dc.DrawText(countStr, _textX, _textY);
+			}
 		}
 	}
 }

@@ -23,6 +23,12 @@ private:
 
 	std::vector<std::vector<bool>> _sandbox;
 
+	std::vector<std::vector<int>> _neighbors;
+
+	wxMenu* _viewMenu;
+
+	wxMenuItem* _showNeighborCountItem;
+
 	wxMenuBar* _menuBar;
 
 	wxMenu* _optionsMenu;
@@ -64,6 +70,8 @@ public:
 	void OnTrash(wxCommandEvent& _event);
 
 	void OnMenuOption(wxCommandEvent& event);
+
+	void OnShowNeighborCount(wxCommandEvent& event);
 
 	int CountNeighbors(int _row, int _col);
 
