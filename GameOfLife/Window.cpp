@@ -8,9 +8,9 @@ EVT_MENU(10003, Window::OnNext)
 EVT_MENU(10004, Window::OnTrash)
 EVT_TIMER(10001, Window::OnTimer)
 EVT_MENU(10100, Window::OnMenuOption)
-EVT_MENU(10200,Window::OnShowNeighborCount)
-EVT_MENU(10300,Window::OnRandomize)
-EVT_MENU(10400,Window::OnRandomizeSeed)
+EVT_MENU(10200, Window::OnShowNeighborCount)
+EVT_MENU(10300, Window::OnRandomize)
+EVT_MENU(10400, Window::OnRandomizeSeed)
 wxEND_EVENT_TABLE()
 
 //set window size back to 200 x 200 for 1.8
@@ -36,14 +36,10 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_randomGridSeed->SetCheckable(true);
 	_randomizeMenu->Append(_randomGridSeed);
 
-	
-
 	SetMenuBar(_menuBar);
 	_menuBar->Append(_viewMenu, "View");
 	_menuBar->Append(_randomizeMenu, "Randomize");
 	_menuBar->Append(_optionsMenu, "Options");
-	
-	
 
 	_toolbar = CreateToolBar();
 	wxBitmap playIcon(play_xpm);
@@ -108,8 +104,6 @@ void Window::initializeGrid()//initialise the grid
 		row.resize(gameSettings._gridSize);
 	}
 }
-
-
 
 void Window::UpdateStatusText()
 {
@@ -221,15 +215,6 @@ void Window::OnRandomizeSeed(wxCommandEvent& _event)
 	}
 }
 
-
-
-
-
-
-
-
-
-
 int Window::CountNeighbors(int _row, int _col)
 {
 	int count = 0;//This was shown in the lecture but it wasnt working quite right for me.
@@ -271,7 +256,7 @@ void Window::NextGeneration()
 		for (int col = 0; col < _Col; col++)
 		{
 			int neighbors = CountNeighbors(row, col);
-			
+
 			if (_gameBoard[row][col])
 			{
 				// Living cell rules

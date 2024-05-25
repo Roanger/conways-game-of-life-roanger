@@ -14,8 +14,6 @@ class Window :
 {
 private:
 
-	
-
 	int _generationCount;
 
 	int _livingCellCount;
@@ -50,8 +48,6 @@ private:
 
 	wxBoxSizer* _sizer;
 
-	
-
 	DrawingPanel* _drawingPanel;
 
 	SettingsDialog* _settingsDialog;
@@ -61,8 +57,6 @@ private:
 	void UpdateStatusText();//method for status
 
 	void initializeGrid();
-
-	
 
 public:
 

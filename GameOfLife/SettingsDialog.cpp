@@ -68,6 +68,8 @@ void SettingsDialog::OnOkButton(wxCommandEvent& event)
 
 	_settingsPtr->SetGridColor(_gridColorCtrl->GetColour());
 
+	_settingsPtr->mseed = _seed;
+
 	_settingsPtr->SaveSettings("settings.bin");
 
 	Refresh();

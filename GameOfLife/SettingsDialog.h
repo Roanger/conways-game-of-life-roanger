@@ -9,6 +9,8 @@ class SettingsDialog :
 {
 private:
 
+	int _seed;
+
 	Settings* _settingsPtr;
 
 	wxSpinCtrl* _gridSizeSpinCtrl;
