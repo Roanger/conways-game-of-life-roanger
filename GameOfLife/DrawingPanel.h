@@ -28,6 +28,10 @@ public:
 
 	void SetSize(const wxSize& _size);
 
+	void Randomize();
+
+	void RndomizewithSeed();
+
 	void setGridsize(int _newSize);
 
 	explicit DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef);

@@ -1,5 +1,6 @@
 #pragma once
 #include "wx/wx.h"
+#include "wx/numdlg.h"
 #include "DrawingPanel.h"
 #include <vector>
 #include "play.xpm"
@@ -12,6 +13,8 @@ class Window :
 	public wxFrame
 {
 private:
+
+	
 
 	int _generationCount;
 
@@ -27,7 +30,13 @@ private:
 
 	wxMenu* _viewMenu;
 
+	wxMenu* _randomizeMenu;
+
 	wxMenuItem* _showNeighborCountItem;
+
+	wxMenuItem* _randomGrid;
+
+	wxMenuItem* _randomGridSeed;
 
 	wxMenuBar* _menuBar;
 
@@ -41,6 +50,8 @@ private:
 
 	wxBoxSizer* _sizer;
 
+	
+
 	DrawingPanel* _drawingPanel;
 
 	SettingsDialog* _settingsDialog;
@@ -50,6 +61,8 @@ private:
 	void UpdateStatusText();//method for status
 
 	void initializeGrid();
+
+	
 
 public:
 
@@ -72,6 +85,10 @@ public:
 	void OnMenuOption(wxCommandEvent& event);
 
 	void OnShowNeighborCount(wxCommandEvent& event);
+
+	void OnRandomize(wxCommandEvent& _event);
+
+	void OnRandomizeSeed(wxCommandEvent& _event);
 
 	int CountNeighbors(int _row, int _col);
 

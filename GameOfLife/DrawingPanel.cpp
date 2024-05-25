@@ -1,6 +1,8 @@
 #include "DrawingPanel.h"
 #include "wx/graphics.h"
 #include "wx/dcbuffer.h"
+#include <ctime>
+#include <cstdlib>
 
 wxBEGIN_EVENT_TABLE(DrawingPanel, wxPanel)
 EVT_PAINT(DrawingPanel::OnPaint)
@@ -26,6 +28,46 @@ void DrawingPanel::SetSize(const wxSize& _Size)
 
 	Refresh();
 }
+
+void DrawingPanel::Randomize()
+{
+	srand(time(0));
+
+	for (int i = 0; i < settingsPtr->_gridSize; i++)
+	{
+		for (int j = 0; j < settingsPtr->_gridSize; j++)
+		{
+			if (rand() % 100 < 45 == 0) // 45%
+				_gameBoard[i][j] = true;
+			else
+				_gameBoard[i][j] = false;
+		}
+	}
+
+	Refresh();
+}
+
+void DrawingPanel::RndomizewithSeed()
+{
+	srand(settingsPtr->mseed);
+
+	for (int i = 0; i < settingsPtr->_gridSize; i++)
+	{
+		for (int j = 0; j < settingsPtr->_gridSize; j++)
+		{
+			if (rand() % 2 == 0) // 50% chance of being alive
+				_gameBoard[i][j] = true;
+			else
+				_gameBoard[i][j] = false;
+		}
+	}
+
+	Refresh();
+}
+
+
+
+
 
 void DrawingPanel::setGridsize(int _newSize)
 {
@@ -79,7 +121,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 		return;
 	}
 	//gc->SetFont(wxFontInfo(8), *wxRED);
-	gc->SetPen(*wxBLACK_PEN);
+	//gc->SetPen(*wxRED_PEN);
 	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
 
 	int windowW, windowH;
@@ -106,24 +148,31 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 			gc->DrawRoundedRectangle(x, y, this->cellW, this->cellH, 2);
 
-			//wxFontInfo* _info = new wxFontInfo(8);
+			
 
-			if (settingsPtr->_showNeighborCount) {
+			if (settingsPtr->_showNeighborCount) 
+			{
 				
 				int _neighborCount = _neighbors[i][j]; // Retrieve neighbor count
+				if (_IsAlive || _neighborCount > 0) 
+				{
 
-				wxString countStr = wxString::Format("%d", _neighborCount);
-				wxFont neighborFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
-				gc->SetFont(neighborFont, *wxRED);
-				double _textWidth, _textHeight;
-				gc->GetTextExtent(countStr, &_textWidth, &_textHeight);
+					wxString countStr = wxString::Format("%d", _neighborCount);
+					//wxFont neighborFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_MEDIUM);
+					gc->SetFont(wxFontInfo(8), *wxRED);
+					//gc->SetFont(neighborFont, *wxRED);
+					double _textWidth, _textHeight;
+					gc->GetTextExtent(countStr, &_textWidth, &_textHeight);
 
-				double _textX = x + (this->cellW - _textWidth) / 2;
-				double _textY = y + (this->cellH - _textHeight) / 2;
+					double _textX = x + (this->cellW - _textWidth) / 2;
+					double _textY = y + (this->cellH - _textHeight) / 2;
+
+					// Render the text
+
+					dc.DrawText(countStr, _textX, _textY);
+				}
 				
-				// Render the text
 				
-				dc.DrawText(countStr, _textX, _textY);
 			}
 		}
 	}

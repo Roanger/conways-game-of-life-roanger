@@ -11,6 +11,8 @@ struct Settings {
 
 	int col;
 
+	int mseed;
+
 
 	bool _showNeighborCount = false;
 
@@ -111,7 +113,7 @@ struct Settings {
 	}
 
 	// Save settings to a binary file
-		void SaveSettings(const std::string & filename) const {
+		void SaveSettings(const std::string& filename) const {
 		std::ofstream file(filename, std::ios::out | std::ios::binary);
 		if (file.is_open()) {
 			file.write(reinterpret_cast<const char*>(this), sizeof(Settings));

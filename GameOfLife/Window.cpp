@@ -9,6 +9,8 @@ EVT_MENU(10004, Window::OnTrash)
 EVT_TIMER(10001, Window::OnTimer)
 EVT_MENU(10100, Window::OnMenuOption)
 EVT_MENU(10200,Window::OnShowNeighborCount)
+EVT_MENU(10300,Window::OnRandomize)
+EVT_MENU(10400,Window::OnRandomizeSeed)
 wxEND_EVENT_TABLE()
 
 //set window size back to 200 x 200 for 1.8
@@ -22,45 +24,42 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_optionsMenu->Append(10100, "Settings");
 
 	_viewMenu = new wxMenu;
-	//_viewMenu->Append(wxID_ANY, "Show Neighbor Count", "", wxITEM_CHECK);
 	_showNeighborCountItem = new wxMenuItem(_viewMenu, 10200, "Show Neighbor Count", "", wxITEM_CHECK);
 	_showNeighborCountItem->SetCheckable(true);
 	_viewMenu->Append(_showNeighborCountItem);
 
-	//SetMenuBar(new wxMenuBar);
-
-	SetMenuBar(_menuBar);
-	_menuBar->Append(_viewMenu, "View");
-	_menuBar->Append(_optionsMenu, "Options");
+	_randomizeMenu = new wxMenu;
+	_randomGrid = new wxMenuItem(_randomizeMenu, 10300, "Randomize Grid", "", wxITEM_CHECK);
+	_randomGrid->SetCheckable(true);
+	_randomizeMenu->Append(_randomGrid);
+	_randomGridSeed = new wxMenuItem(_randomizeMenu, 10400, "Randomize Grid with Seed", "", wxITEM_CHECK);
+	_randomGridSeed->SetCheckable(true);
+	_randomizeMenu->Append(_randomGridSeed);
 
 	
 
+	SetMenuBar(_menuBar);
+	_menuBar->Append(_viewMenu, "View");
+	_menuBar->Append(_randomizeMenu, "Randomize");
+	_menuBar->Append(_optionsMenu, "Options");
+	
+	
+
 	_toolbar = CreateToolBar();
-
 	wxBitmap playIcon(play_xpm);
-
 	_toolbar->AddTool(10001, wxT("Play"), playIcon, wxT("Start Game"));
-
 	_toolbar->SetToolBitmapSize(wxSize(16, 16));
-
 	wxBitmap pauseIcon(pause_xpm);
-
 	_toolbar->AddTool(10002, wxT("Pause"), pauseIcon, wxT("Pause Game"));
-
 	wxBitmap nextIcon(next_xpm);
-
 	_toolbar->AddTool(10003, wxT("Next"), nextIcon, wxT("Next generation"));
-
 	wxBitmap trashIcon(trash_xpm);
-
 	_toolbar->AddTool(10004, wxT("Trash"), trashIcon, wxT("Clear the grid"));
 
 	_statusBar = CreateStatusBar();//create status bar
-
 	_statusBar->SetFieldsCount(3);
 
 	_timer = new wxTimer(this, 10001);
-
 	_timer->Start(gameSettings._timerInt);
 
 	UpdateStatusText();
@@ -70,7 +69,6 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_sizer = new wxBoxSizer(wxVERTICAL);
 
 	_drawingPanel = new DrawingPanel(this, wxSize(), &gameSettings, _gameBoard, _neighbors);//omg _gameboard in here was my issue.
-
 	_sizer->Add(_drawingPanel, 1, wxEXPAND | wxALL);
 
 	SetSizer(_sizer);
@@ -110,6 +108,8 @@ void Window::initializeGrid()//initialise the grid
 		row.resize(gameSettings._gridSize);
 	}
 }
+
+
 
 void Window::UpdateStatusText()
 {
@@ -198,9 +198,34 @@ void Window::OnShowNeighborCount(wxCommandEvent& event)
 	// Refresh the drawing panel to update the display
 	Refresh();
 
-	// Update the menu item's check state
 	_showNeighborCountItem->Check(gameSettings._showNeighborCount);
 }
+
+void Window::OnRandomize(wxCommandEvent& _event)
+{
+	_drawingPanel->Randomize();
+}
+
+void Window::OnRandomizeSeed(wxCommandEvent& _event)
+{
+	long seedValue;
+	wxString prompt = "Enter a seed value:";
+	wxString caption = "Randomize Grid with Seed";
+
+	if (wxGetNumberFromUser(prompt, caption, "Seed Number", 0, 0, LONG_MAX, this, wxDefaultPosition))
+	{
+		// Use seedValue as your random seed
+		srand(static_cast<unsigned int>(gameSettings.mseed));
+
+		_drawingPanel->Randomize();
+	}
+}
+
+
+
+
+
+
 
 
 
