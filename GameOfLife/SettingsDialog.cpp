@@ -70,6 +70,8 @@ void SettingsDialog::OnOkButton(wxCommandEvent& event)
 
 	_settingsPtr->mseed = _seed;
 
+	_settingsPtr->ToggleNeighborCount();
+
 	_settingsPtr->SaveSettings("settings.bin");
 
 	Refresh();

@@ -44,7 +44,7 @@ struct Settings {
 
 	unsigned int DeadAlpha = 255;
 
-	void InitializeNeighborCounts() 
+	/*void InitializeNeighborCounts() 
 	{
 		neighborCounts.resize(_gridSize);
 	}
@@ -52,7 +52,7 @@ struct Settings {
 	void UpdateNeighborCounts(int row, int col,int count) 
 	{
 		neighborCounts[row][col] = count;
-	}
+	}*/
 
 	wxColor GetLivingColor()
 	{
@@ -77,6 +77,8 @@ struct Settings {
 	void ToggleNeighborCount() 
 	{
 		_showNeighborCount = !_showNeighborCount;
+
+		
 	}
 
 	void SetLivingColor(wxColor livingcolor)

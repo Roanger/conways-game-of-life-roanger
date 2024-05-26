@@ -13,7 +13,7 @@ EVT_MENU(10300, Window::OnRandomize)
 EVT_MENU(10400, Window::OnRandomizeSeed)
 wxEND_EVENT_TABLE()
 
-//set window size back to 200 x 200 for 1.8
+
 Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wxSize(700, 700))
 {
 	gameSettings.LoadSettings("settings.bin");
@@ -29,7 +29,7 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_viewMenu->Append(_showNeighborCountItem);
 
 	_randomizeMenu = new wxMenu;
-	_randomGrid = new wxMenuItem(_randomizeMenu, 10300, "Randomize Grid", "", wxITEM_CHECK);
+	_randomGrid = new wxMenuItem(_randomizeMenu, 10300, "Randomize Grid", "", wxITEM_NORMAL);
 	_randomGrid->SetCheckable(true);
 	_randomizeMenu->Append(_randomGrid);
 	_randomGridSeed = new wxMenuItem(_randomizeMenu, 10400, "Randomize Grid with Seed", "", wxITEM_CHECK);
@@ -78,7 +78,7 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 {
 	if (_drawingPanel)
 	{
-		_drawingPanel->SetSize(_event.GetSize());//It works now!!!
+		_drawingPanel->SetSize(_event.GetSize());
 
 		Refresh();
 	}
@@ -112,8 +112,8 @@ void Window::UpdateStatusText()
 	wxString livingCellText = wxString::Format("Living Cells: %d", _livingCellCount);
 
 	wxString GameofLifeText = wxString::Format("Game of Life ");
-	//_statusBar->SetStatusText(generationText + " \t" + livingCellText);
-	_statusBar->SetStatusText(generationText, 2); //setting text
+
+	_statusBar->SetStatusText(generationText, 2);
 
 	_statusBar->SetStatusText(livingCellText, 1);
 
@@ -138,7 +138,7 @@ void Window::OnTimer(wxTimerEvent& _event)
 	{
 		NextGeneration();
 
-		_generationCount++;//increment the generation
+		_generationCount++;
 
 		Refresh();
 	}
@@ -168,7 +168,7 @@ void Window::OnTrash(wxCommandEvent& _event)
 	_statusBar->SetStatusText(_livingCellText, 1);
 	wxString _generationText = wxString::Format("Generations: %d", _generationCount);
 	_statusBar->SetStatusText(_generationText, 2);
-
+	NextGeneration();
 	_timer->Stop();
 	Refresh();
 }
@@ -183,6 +183,8 @@ void Window::OnMenuOption(wxCommandEvent& event)
 
 	// Clean up the dialog
 	_settingsDialog->Destroy();
+
+	Refresh();
 }
 
 void Window::OnShowNeighborCount(wxCommandEvent& event)
@@ -191,12 +193,15 @@ void Window::OnShowNeighborCount(wxCommandEvent& event)
 
 	// Refresh the drawing panel to update the display
 	Refresh();
+	if (_showNeighborCountItem)
+		_showNeighborCountItem->Check(gameSettings._showNeighborCount);
 
-	_showNeighborCountItem->Check(gameSettings._showNeighborCount);
+	Refresh();
 }
 
 void Window::OnRandomize(wxCommandEvent& _event)
 {
+	_randomGridSeed->Check(false);
 	_drawingPanel->Randomize();
 }
 
@@ -208,7 +213,7 @@ void Window::OnRandomizeSeed(wxCommandEvent& _event)
 
 	if (wxGetNumberFromUser(prompt, caption, "Seed Number", 0, 0, LONG_MAX, this, wxDefaultPosition))
 	{
-		// Use seedValue as your random seed
+		_randomGrid->Check(false);
 		srand(static_cast<unsigned int>(gameSettings.mseed));
 
 		_drawingPanel->Randomize();
@@ -217,9 +222,9 @@ void Window::OnRandomizeSeed(wxCommandEvent& _event)
 
 int Window::CountNeighbors(int _row, int _col)
 {
-	int count = 0;//This was shown in the lecture but it wasnt working quite right for me.
+	int count = 0;
 
-	for (int i = -1; i <= 1; i++)// Check neighbors within the specified range
+	for (int i = -1; i <= 1; i++)
 	{
 		for (int j = -1; j <= 1; j++)
 		{
@@ -276,8 +281,8 @@ void Window::NextGeneration()
 				livingCells++;
 		}
 	}
-	//_gameBoard.swap(_sandbox);// Move data from sandbox back to game board
-	std::swap(_sandbox, _gameBoard);
+	_gameBoard.swap(_sandbox);
+	//std::swap(_sandbox, _gameBoard);
 
 	for (int row = 0; row < _Row; row++)
 	{
@@ -285,7 +290,7 @@ void Window::NextGeneration()
 		{
 			int neighbors = CountNeighbors(row, col);
 			_neighbors[row][col] = neighbors;
-			//gameSettings.neighborCounts[row][col] = neighbors;
+			Refresh();
 		}
 	}
 
@@ -298,4 +303,9 @@ void Window::NextGeneration()
 
 Window::~Window()
 {
+	delete _timer;
+
+	delete _drawingPanel;
+
+	delete _settingsDialog;
 }

@@ -13,6 +13,7 @@ class Window :
 	public wxFrame
 {
 private:
+	int neighbors;
 
 	int _generationCount;
 

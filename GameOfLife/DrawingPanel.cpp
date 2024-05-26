@@ -16,6 +16,8 @@ DrawingPanel::DrawingPanel(wxWindow* window, wxSize size, Settings* settings, st
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
 
 	settingsPtr = settings;
+
+	Refresh();
 }
 
 DrawingPanel::~DrawingPanel()
@@ -55,7 +57,7 @@ void DrawingPanel::RndomizewithSeed()
 	{
 		for (int j = 0; j < settingsPtr->_gridSize; j++)
 		{
-			if (rand() % 2 == 0) // 50% chance of being alive
+			if (rand() % 100 < 45 == 0) // 
 				_gameBoard[i][j] = true;
 			else
 				_gameBoard[i][j] = false;
@@ -99,7 +101,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
 	int _row = _mouseY / cellH;//get row and col
 
 	int _col = _mouseX / cellW;
-
+	
 	if (_row >= 0 && _row < settingsPtr->_gridSize && _col >= 0 && _col < settingsPtr->_gridSize)
 	{
 		_gameBoard[_row][_col] = !_gameBoard[_row][_col];//it works!
@@ -120,9 +122,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	{
 		return;
 	}
-	//gc->SetFont(wxFontInfo(8), *wxRED);
+	
 	//gc->SetPen(*wxRED_PEN);
 	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
+	gc->SetFont(wxFontInfo(8), *wxRED);
 
 	int windowW, windowH;
 
@@ -154,13 +157,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 			{
 				
 				int _neighborCount = _neighbors[i][j]; // Retrieve neighbor count
-				if (_IsAlive || _neighborCount > 0) 
+				if (_IsAlive || _neighborCount >= 1) 
 				{
-
+					
 					wxString countStr = wxString::Format("%d", _neighborCount);
-					//wxFont neighborFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_MEDIUM);
-					gc->SetFont(wxFontInfo(8), *wxRED);
-					//gc->SetFont(neighborFont, *wxRED);
 					double _textWidth, _textHeight;
 					gc->GetTextExtent(countStr, &_textWidth, &_textHeight);
 
@@ -168,12 +168,11 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 					double _textY = y + (this->cellH - _textHeight) / 2;
 
 					// Render the text
-
 					dc.DrawText(countStr, _textX, _textY);
+					
 				}
-				
-				
 			}
 		}
 	}
+	
 }
