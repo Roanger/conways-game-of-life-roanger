@@ -13,6 +13,9 @@ struct Settings {
 
 	int mseed;
 
+	long lseed;
+
+	bool _isinfinite = false;
 
 	bool _showNeighborCount = false;
 
@@ -77,8 +80,16 @@ struct Settings {
 	void ToggleNeighborCount() 
 	{
 		_showNeighborCount = !_showNeighborCount;
+	}
 
-		
+	void Finite() 
+	{
+		_isinfinite = false;
+	}
+
+	void Toroidal()
+	{
+		_isinfinite = true;
 	}
 
 	void SetLivingColor(wxColor livingcolor)

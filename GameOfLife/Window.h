@@ -13,13 +13,14 @@ class Window :
 	public wxFrame
 {
 private:
-	int neighbors;
-
+	
 	int _generationCount;
 
 	int _livingCellCount;
 
 	bool _isRunning;
+
+	
 
 	std::vector<std::vector<bool>> _gameBoard;
 
@@ -30,6 +31,10 @@ private:
 	wxMenu* _viewMenu;
 
 	wxMenu* _randomizeMenu;
+
+	wxMenuItem* _finite;
+
+	wxMenuItem* _toroidal;
 
 	wxMenuItem* _showNeighborCountItem;
 
@@ -79,11 +84,17 @@ public:
 
 	void OnMenuOption(wxCommandEvent& event);
 
+	void RefreshMenuItems();
+
 	void OnShowNeighborCount(wxCommandEvent& event);
 
 	void OnRandomize(wxCommandEvent& _event);
 
 	void OnRandomizeSeed(wxCommandEvent& _event);
+
+	void OnFinite(wxCommandEvent& _event);
+
+	void OnToroidal(wxCommandEvent& _event);
 
 	int CountNeighbors(int _row, int _col);
 

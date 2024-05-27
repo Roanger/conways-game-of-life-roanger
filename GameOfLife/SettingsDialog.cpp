@@ -83,3 +83,8 @@ void SettingsDialog::OnCancelButton(wxCommandEvent& event)
 {
 	EndModal(wxID_CANCEL);
 }
+
+SettingsDialog::~SettingsDialog()
+{
+	
+}

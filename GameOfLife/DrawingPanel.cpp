@@ -141,9 +141,9 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 			float x = j * this->cellW;
 
 			float y = i * this->cellH;
-
+			
 			bool _IsAlive = _gameBoard[i][j];
-
+			
 			if (_IsAlive)//set the brush based on the gameboard.
 				gc->SetBrush(wxBrush(settingsPtr->GetLivingColor()));
 			else
@@ -166,9 +166,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 					double _textX = x + (this->cellW - _textWidth) / 2;
 					double _textY = y + (this->cellH - _textHeight) / 2;
-
+					
 					// Render the text
 					dc.DrawText(countStr, _textX, _textY);
+					
 					
 				}
 			}

@@ -34,4 +34,6 @@ private:
 public:
 
 	SettingsDialog(wxWindow* _parent, Settings* _settings);
+
+	~SettingsDialog();
 };

@@ -11,8 +11,9 @@ EVT_MENU(10100, Window::OnMenuOption)
 EVT_MENU(10200, Window::OnShowNeighborCount)
 EVT_MENU(10300, Window::OnRandomize)
 EVT_MENU(10400, Window::OnRandomizeSeed)
+EVT_MENU(10500, Window::OnFinite)
+EVT_MENU(10600, Window::OnToroidal)
 wxEND_EVENT_TABLE()
-
 
 Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wxSize(700, 700))
 {
@@ -26,10 +27,18 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_viewMenu = new wxMenu;
 	_showNeighborCountItem = new wxMenuItem(_viewMenu, 10200, "Show Neighbor Count", "", wxITEM_CHECK);
 	_showNeighborCountItem->SetCheckable(true);
+	_finite = new wxMenuItem(_viewMenu, 10500, "Finite", "", wxITEM_CHECK);
+	_finite->SetCheckable(true);
+	_toroidal = new wxMenuItem(_viewMenu, 10600, "Toroidal", "", wxITEM_CHECK);
+	_toroidal->SetCheckable(true);
 	_viewMenu->Append(_showNeighborCountItem);
+	_viewMenu->Append(_finite);
+	_viewMenu->Append(_toroidal);
+	_showNeighborCountItem->Check(true);
+	
 
 	_randomizeMenu = new wxMenu;
-	_randomGrid = new wxMenuItem(_randomizeMenu, 10300, "Randomize Grid", "", wxITEM_NORMAL);
+	_randomGrid = new wxMenuItem(_randomizeMenu, 10300, "Randomize Grid (Time)", "", wxITEM_NORMAL);
 	_randomGrid->SetCheckable(true);
 	_randomizeMenu->Append(_randomGrid);
 	_randomGridSeed = new wxMenuItem(_randomizeMenu, 10400, "Randomize Grid with Seed", "", wxITEM_CHECK);
@@ -70,6 +79,8 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	SetSizer(_sizer);
 
 	initializeGrid();
+
+	RefreshMenuItems();
 
 	this->Layout();
 }
@@ -175,16 +186,19 @@ void Window::OnTrash(wxCommandEvent& _event)
 
 void Window::OnMenuOption(wxCommandEvent& event)
 {
-	// Create an instance of the SettingsDialog
 	_settingsDialog = new SettingsDialog(this, &gameSettings);
 
-	// Show the dialog
 	_settingsDialog->ShowModal();
 
-	// Clean up the dialog
 	_settingsDialog->Destroy();
 
 	Refresh();
+}
+
+void Window::RefreshMenuItems()
+{
+	_finite->Check(gameSettings._isinfinite);
+	_toroidal->Check(!gameSettings._isinfinite);
 }
 
 void Window::OnShowNeighborCount(wxCommandEvent& event)
@@ -207,7 +221,6 @@ void Window::OnRandomize(wxCommandEvent& _event)
 
 void Window::OnRandomizeSeed(wxCommandEvent& _event)
 {
-	long seedValue;
 	wxString prompt = "Enter a seed value:";
 	wxString caption = "Randomize Grid with Seed";
 
@@ -220,6 +233,22 @@ void Window::OnRandomizeSeed(wxCommandEvent& _event)
 	}
 }
 
+void Window::OnFinite(wxCommandEvent& _event)
+{
+	//gameSettings._isinfinite = false;
+	gameSettings.Finite();
+	RefreshMenuItems();
+	_event.Skip();
+}
+
+void Window::OnToroidal(wxCommandEvent& _event)
+{
+	//gameSettings._isinfinite = true;
+	gameSettings.Toroidal();
+	RefreshMenuItems();
+	_event.Skip();
+}
+
 int Window::CountNeighbors(int _row, int _col)
 {
 	int count = 0;
@@ -230,10 +259,23 @@ int Window::CountNeighbors(int _row, int _col)
 		{
 			if (i == 0 && j == 0)
 				continue;
-			if (i + _row >= 0 && i + _row < gameSettings._gridSize && j + _col >= 0 && j + _col < gameSettings._gridSize)
+
+			int _neighborRow = _row + i;
+			int _neighborCol = _col + j;
+
+			if (!gameSettings._isinfinite)
 			{
-				if (_gameBoard[i + _row][j + _col])
+				// Wrap around toroidal edges
+				_neighborRow = (_neighborRow + gameSettings._gridSize) % gameSettings._gridSize;
+				_neighborCol = (_neighborCol + gameSettings._gridSize) % gameSettings._gridSize;
+			}
+
+			if (_neighborRow >= 0 && _neighborRow < gameSettings._gridSize &&
+				_neighborCol >= 0 && _neighborCol < gameSettings._gridSize)
+			{
+				if (_gameBoard[_neighborRow][_neighborCol])
 					count++;
+				
 			}
 		}
 	}
@@ -279,6 +321,7 @@ void Window::NextGeneration()
 
 			if (_sandbox[row][col])
 				livingCells++;
+
 		}
 	}
 	_gameBoard.swap(_sandbox);
@@ -303,9 +346,7 @@ void Window::NextGeneration()
 
 Window::~Window()
 {
-	delete _timer;
-
 	delete _drawingPanel;
 
-	delete _settingsDialog;
+	//delete _settingsDialog;
 }
