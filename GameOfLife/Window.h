@@ -1,6 +1,7 @@
 #pragma once
 #include "wx/wx.h"
 #include "wx/numdlg.h"
+#include "wx/filedlg.h"
 #include "DrawingPanel.h"
 #include <vector>
 #include "play.xpm"
@@ -13,14 +14,12 @@ class Window :
 	public wxFrame
 {
 private:
-	
+
 	int _generationCount;
 
 	int _livingCellCount;
 
 	bool _isRunning;
-
-	
 
 	std::vector<std::vector<bool>> _gameBoard;
 
@@ -28,9 +27,21 @@ private:
 
 	std::vector<std::vector<int>> _neighbors;
 
+	wxMenu* _fileMenu;
+
 	wxMenu* _viewMenu;
 
 	wxMenu* _randomizeMenu;
+
+	wxMenuItem* _New;
+
+	wxMenuItem* _Open;
+
+	wxMenuItem* _Save;
+
+	wxMenuItem* _Save_As;
+
+	wxMenuItem* _Exit;
 
 	wxMenuItem* _finite;
 
@@ -70,6 +81,16 @@ public:
 
 	~Window();
 
+	void OnNew(wxCommandEvent& _event);
+
+	void OnOpen(wxCommandEvent& _event);
+
+	void OnSave(wxCommandEvent& _event);
+
+	void OnSave_As(wxCommandEvent& _event);
+
+	void OnExit(wxCommandEvent& _event);
+	
 	void OnTimer(wxTimerEvent& _event);
 
 	void OnSizeChange(wxSizeEvent& _event);

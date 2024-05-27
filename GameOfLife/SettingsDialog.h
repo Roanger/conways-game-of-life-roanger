@@ -11,6 +11,8 @@ private:
 
 	int _seed;
 
+	bool _isToroidal;
+
 	Settings* _settingsPtr;
 
 	wxSpinCtrl* _gridSizeSpinCtrl;

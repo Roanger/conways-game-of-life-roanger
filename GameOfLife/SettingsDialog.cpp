@@ -72,6 +72,8 @@ void SettingsDialog::OnOkButton(wxCommandEvent& event)
 
 	_settingsPtr->ToggleNeighborCount();
 
+	_settingsPtr->_isinfinite = _isToroidal;
+
 	_settingsPtr->SaveSettings("settings.bin");
 
 	Refresh();

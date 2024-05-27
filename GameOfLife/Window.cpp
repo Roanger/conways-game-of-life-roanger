@@ -13,6 +13,11 @@ EVT_MENU(10300, Window::OnRandomize)
 EVT_MENU(10400, Window::OnRandomizeSeed)
 EVT_MENU(10500, Window::OnFinite)
 EVT_MENU(10600, Window::OnToroidal)
+EVT_MENU(wxID_NEW, Window::OnNew)
+EVT_MENU(wxID_OPEN, Window::OnOpen)
+EVT_MENU(wxID_SAVE, Window::OnSave)
+EVT_MENU(wxID_SAVEAS, Window::OnSave_As)
+EVT_MENU(wxID_EXIT, Window::OnExit)
 wxEND_EVENT_TABLE()
 
 Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wxSize(700, 700))
@@ -20,6 +25,18 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	gameSettings.LoadSettings("settings.bin");
 
 	_menuBar = new wxMenuBar;
+
+	_fileMenu = new wxMenu;
+
+	_fileMenu->Append(wxID_NEW);
+
+	_fileMenu->Append(wxID_OPEN);
+
+	_fileMenu->Append(wxID_SAVE);
+
+	_fileMenu->Append(wxID_SAVEAS);
+
+	_fileMenu->Append(wxID_EXIT);
 
 	_optionsMenu = new wxMenu;
 	_optionsMenu->Append(10100, "Settings");
@@ -35,7 +52,6 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_viewMenu->Append(_finite);
 	_viewMenu->Append(_toroidal);
 	_showNeighborCountItem->Check(true);
-	
 
 	_randomizeMenu = new wxMenu;
 	_randomGrid = new wxMenuItem(_randomizeMenu, 10300, "Randomize Grid (Time)", "", wxITEM_NORMAL);
@@ -46,6 +62,7 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_randomizeMenu->Append(_randomGridSeed);
 
 	SetMenuBar(_menuBar);
+	_menuBar->Append(_fileMenu, "File");
 	_menuBar->Append(_viewMenu, "View");
 	_menuBar->Append(_randomizeMenu, "Randomize");
 	_menuBar->Append(_optionsMenu, "Options");
@@ -83,6 +100,105 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	RefreshMenuItems();
 
 	this->Layout();
+}
+void Window::OnNew(wxCommandEvent& _event)
+{
+}
+
+void Window::OnOpen(wxCommandEvent& _event)
+{
+	wxFileDialog _filedialog(this, "Open Game of life file", wxEmptyString, wxEmptyString, "Game of Life files (*.cells)  | *.cells", wxFD_OPEN);
+	if (_filedialog.ShowModal() == wxID_CANCEL)
+	{
+		return;
+	}
+	for (int i = 0; i < _gameBoard.size(); i++)
+	{
+		_gameBoard[i].clear();
+		_gameBoard.resize(0);
+	}
+
+	_gameBoard.clear();
+	_gameBoard.resize(0);
+
+	std::string _buffer;
+
+	std::ifstream _filestream;
+
+	int _index = 0;
+
+	_filestream.open((std::string)_filedialog.GetPath());
+	if (_filestream.is_open())
+	{
+		while (!_filestream.eof())
+		{
+			std::getline(_filestream, _buffer);
+			if (_buffer.size() == 0)
+			{
+				break;
+			}
+			if (_gameBoard.size() == 0) {
+				_gameBoard.resize(_buffer.size());
+			}
+			_gameBoard[_index].resize(_buffer.size());
+			for (int i = 0; i < _buffer.size(); i++)
+			{
+				if (_buffer[i] == '*')
+				{
+					_gameBoard[_index][i] = true;
+				}
+				else
+				{
+					_gameBoard[_index][i] = false;
+				}
+			}
+			_index++;
+		}
+
+		_filestream.close();
+	}
+
+	_event.Skip();
+}
+
+void Window::OnSave(wxCommandEvent& _event)
+{
+	wxFileDialog _savedialog(this, "Save Game of life file", wxEmptyString, wxEmptyString, "Game of Life files (*.cells)  | *.cells", wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+	if (_savedialog.ShowModal() == wxID_CANCEL)
+	{
+		return;
+	}
+	std::ofstream _filestream;
+	_filestream.open((std::string)_savedialog.GetPath());
+	if (_filestream.is_open())
+	{
+		for (int i = 0; i < _gameBoard.size(); i++)
+		{
+			for (int j = 0; j < _gameBoard[i].size(); j++)
+			{
+				if (_gameBoard[i][j])
+				{
+					_filestream << "*";
+				}
+				else
+				{
+					_filestream << ".";
+				}
+			}
+			_filestream << "\n";
+		}
+		_filestream.close();
+	}
+	_event.Skip();
+}
+
+void Window::OnSave_As(wxCommandEvent& _event)
+{
+}
+
+void Window::OnExit(wxCommandEvent& _event)
+{
+	Close();
 }
 
 void Window::OnSizeChange(wxSizeEvent& _event)
@@ -265,7 +381,6 @@ int Window::CountNeighbors(int _row, int _col)
 
 			if (!gameSettings._isinfinite)
 			{
-				// Wrap around toroidal edges
 				_neighborRow = (_neighborRow + gameSettings._gridSize) % gameSettings._gridSize;
 				_neighborCol = (_neighborCol + gameSettings._gridSize) % gameSettings._gridSize;
 			}
@@ -275,7 +390,6 @@ int Window::CountNeighbors(int _row, int _col)
 			{
 				if (_gameBoard[_neighborRow][_neighborCol])
 					count++;
-				
 			}
 		}
 	}
@@ -321,7 +435,6 @@ void Window::NextGeneration()
 
 			if (_sandbox[row][col])
 				livingCells++;
-
 		}
 	}
 	_gameBoard.swap(_sandbox);
@@ -346,7 +459,5 @@ void Window::NextGeneration()
 
 Window::~Window()
 {
-	delete _drawingPanel;
-
-	//delete _settingsDialog;
+	delete _timer;
 }

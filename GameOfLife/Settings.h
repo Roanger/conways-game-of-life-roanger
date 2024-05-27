@@ -47,7 +47,7 @@ struct Settings {
 
 	unsigned int DeadAlpha = 255;
 
-	/*void InitializeNeighborCounts() 
+	/*void InitializeNeighborCounts() simply cannot get these to work w/o bricking everything
 	{
 		neighborCounts.resize(_gridSize);
 	}

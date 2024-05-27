@@ -123,9 +123,11 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 		return;
 	}
 	
-	//gc->SetPen(*wxRED_PEN);
+	
 	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
-	gc->SetFont(wxFontInfo(8), *wxRED);
+
+	gc->SetFont(wxFontInfo(8), *wxBLUE);// my grid text is still only black i have no idea about this one.
+	
 
 	int windowW, windowH;
 
@@ -159,7 +161,8 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 				int _neighborCount = _neighbors[i][j]; // Retrieve neighbor count
 				if (_IsAlive || _neighborCount >= 1) 
 				{
-					
+					//wxFontInfo* _font = new wxFontInfo(8);
+					//gc->SetFont(wxFontInfo(8), *wxRED);
 					wxString countStr = wxString::Format("%d", _neighborCount);
 					double _textWidth, _textHeight;
 					gc->GetTextExtent(countStr, &_textWidth, &_textHeight);
