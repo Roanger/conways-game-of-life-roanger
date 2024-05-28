@@ -80,6 +80,7 @@ DrawingPanel::DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef) : _game
 
 		_gameBoard.push_back(_row);
 	}
+	
 }
 
 void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
@@ -104,6 +105,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
 
 		Refresh();
 	}
+	_event.Skip();
 }
 
 void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
@@ -120,6 +122,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	}
 
 	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
+	//gc->SetPen(*wxBLACK_PEN);
 
 	gc->SetFont(wxFontInfo(8), *wxGREEN);// my grid text is still only black i have no idea about this one.
 
@@ -162,8 +165,11 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 					// Render the text
 					dc.DrawText(countStr, _textX, _textY);
+
 				}
 			}
 		}
 	}
+	delete gc;
+	_Paint.Skip();
 }

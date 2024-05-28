@@ -13,6 +13,7 @@ EVT_MENU(10300, Window::OnRandomize)
 EVT_MENU(10400, Window::OnRandomizeSeed)
 EVT_MENU(10500, Window::OnFinite)
 EVT_MENU(10600, Window::OnToroidal)
+EVT_MENU(10800, Window::OnReset)
 EVT_MENU(wxID_NEW, Window::OnNew)
 EVT_MENU(wxID_OPEN, Window::OnOpen)
 EVT_MENU(wxID_SAVE, Window::OnSave)
@@ -42,13 +43,17 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_viewMenu = new wxMenu;
 	_showNeighborCountItem = new wxMenuItem(_viewMenu, 10200, "Show Neighbor Count", "", wxITEM_CHECK);
 	_showNeighborCountItem->SetCheckable(true);
+
 	_finite = new wxMenuItem(_viewMenu, 10500, "Finite", "", wxITEM_CHECK);
 	_finite->SetCheckable(true);
 	_toroidal = new wxMenuItem(_viewMenu, 10600, "Toroidal", "", wxITEM_CHECK);
 	_toroidal->SetCheckable(true);
+	_reset = new wxMenuItem(_viewMenu, 10800, "Reset to Defaults", "", wxITEM_CHECK);
+	_reset->SetCheckable(true);
 	_viewMenu->Append(_showNeighborCountItem);
 	_viewMenu->Append(_finite);
 	_viewMenu->Append(_toroidal);
+	_viewMenu->Append(_reset);
 	_showNeighborCountItem->Check(true);
 
 	_randomizeMenu = new wxMenu;
@@ -101,11 +106,19 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 }
 void Window::OnNew(wxCommandEvent& _event)
 {
-	_gameBoard.clear();
+	for (int row = 0; row < _gameBoard.size(); row++)
+	{
+		for (int col = 0; col < _gameBoard[0].size(); col++)
+		{
+			_gameBoard[row][col] = false;
+		}
+	}
+	_livingCellCount = 0;// Reset living cell count and generation count
+	_generationCount = 0;
 
-	_gameBoard.resize(gameSettings._gridSize);
+	
 
-	savedFileName.clear();
+	NextGeneration();
 
 	_event.Skip();
 }
@@ -202,7 +215,7 @@ void Window::OnImport(wxCommandEvent& _event)
 			
 			for (int i = 0; i < _buffer.size(); i++)
 			{
-				if (_buffer[i] == 'O')
+				if (_buffer[i] == '0')
 				{
 					_gameBoard[_index][i] = true;
 				}
@@ -214,6 +227,7 @@ void Window::OnImport(wxCommandEvent& _event)
 
 		_filestream.close();
 	}
+	//This getting seen but i am missing something maybe hrmmm
 	int patternWidth = _gameBoard[0].size();
 	int patternHeight = _gameBoard.size();
 
@@ -223,6 +237,20 @@ void Window::OnImport(wxCommandEvent& _event)
 	int horizontalOffset = (gridWidth - patternWidth) / 2;
 	int verticalOffset = (gridHeight - patternHeight) / 2;
 
+	for (int row = 0; row < patternHeight; row++)
+	{
+		for (int col = 0; col < patternWidth; col++)
+		{
+			int newRow = row + verticalOffset;
+			int newCol = col + horizontalOffset;
+
+			if (newRow >= 0 && newRow < gridHeight && newCol >= 0 && newCol < gridWidth)
+			{
+				
+				_gameBoard[newRow][newCol] = true;
+			}
+		}
+	}
 	initializeGrid();
 	Refresh();
 	_event.Skip();
@@ -230,10 +258,10 @@ void Window::OnImport(wxCommandEvent& _event)
 
 void Window::OnSave(wxCommandEvent& _event)
 {
-	wxFileDialog _savedialog1(this, "Save Game of life file","C:\\Users\\frees\\Documents" , "Glider1.cells", "Game of Life files (*.cells)  | *.cells", wxFD_SAVE);
-	
+	//wxFileDialog _savedialog1(this, "Save Game of life file","C:\\Users\\frees\\Documents" , "Glider1.cells", "Game of Life files (*.cells)  | *.cells", wxFD_SAVE);
+	std::string filePath = "C:\\School\\COS_1\\Week_3\\GolImports\\tester.cells";
 	std::ofstream _filestream;
-	_filestream.open((std::string)_savedialog1.GetPath());
+	_filestream.open(filePath);
 	if (_filestream.is_open())
 	{
 		for (int i = 0; i < _gameBoard.size(); i++)
@@ -295,6 +323,7 @@ void Window::OnSave_As(wxCommandEvent& _event)
 void Window::OnExit(wxCommandEvent& _event)
 {
 	Close();
+	_event.Skip();
 }
 
 void Window::OnSizeChange(wxSizeEvent& _event)
@@ -348,12 +377,14 @@ void Window::OnPlay(wxCommandEvent& _event)
 {
 	_isRunning = true;
 	_timer->Start(gameSettings._timerInt);
+	_event.Skip();
 }
 
 void Window::OnPause(wxCommandEvent& _event)
 {
 	_isRunning = false;
 	_timer->Stop();
+	_event.Skip();
 }
 
 void Window::OnTimer(wxTimerEvent& _event)
@@ -366,6 +397,7 @@ void Window::OnTimer(wxTimerEvent& _event)
 
 		Refresh();
 	}
+	_event.Skip();
 }
 
 void Window::OnNext(wxCommandEvent& _event)
@@ -373,6 +405,8 @@ void Window::OnNext(wxCommandEvent& _event)
 	NextGeneration();
 
 	Refresh();
+
+	_event.Skip();
 }
 
 void Window::OnTrash(wxCommandEvent& _event)
@@ -395,9 +429,18 @@ void Window::OnTrash(wxCommandEvent& _event)
 	NextGeneration();
 	_timer->Stop();
 	Refresh();
+
+	_event.Skip();
 }
 
-void Window::OnMenuOption(wxCommandEvent& event)
+void Window::OnReset(wxCommandEvent& _event)
+{
+	gameSettings.ResettoDefaults();
+	NextGeneration();
+	_event.Skip();
+}
+
+void Window::OnMenuOption(wxCommandEvent& _event)
 {
 	_settingsDialog = new SettingsDialog(this, &gameSettings);
 
@@ -406,6 +449,8 @@ void Window::OnMenuOption(wxCommandEvent& event)
 	_settingsDialog->Destroy();
 
 	Refresh();
+
+	_event.Skip();
 }
 
 void Window::RefreshMenuItems()
@@ -414,7 +459,7 @@ void Window::RefreshMenuItems()
 	_toroidal->Check(!gameSettings._isinfinite);
 }
 
-void Window::OnShowNeighborCount(wxCommandEvent& event)
+void Window::OnShowNeighborCount(wxCommandEvent& _event)
 {
 	if (_isChecked) 
 	{
@@ -431,6 +476,7 @@ void Window::OnShowNeighborCount(wxCommandEvent& event)
 		_showNeighborCountItem->Check(gameSettings._showNeighborCount);
 
 	Refresh();
+	_event.Skip();
 }
 
 void Window::OnRandomize(wxCommandEvent& _event)
@@ -451,6 +497,7 @@ void Window::OnRandomizeSeed(wxCommandEvent& _event)
 
 		_drawingPanel->Randomize();
 	}
+	_event.Skip();
 }
 
 void Window::OnFinite(wxCommandEvent& _event)

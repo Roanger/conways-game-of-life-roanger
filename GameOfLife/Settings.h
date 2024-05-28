@@ -7,13 +7,9 @@ struct Settings {
 
 	int _timerInt = 40;
 
-	int row;
-
-	int col;
-
 	int mseed;
 
-	long lseed;
+	bool _showgrid = true;
 
 	bool _isinfinite = false;
 
@@ -47,7 +43,27 @@ struct Settings {
 
 	unsigned int DeadAlpha = 255;
 
-	
+	void ResettoDefaults()
+	{
+		int _gridSize = 50;
+		int _timerInt = 40;
+		_isinfinite = true;
+		_showgrid = true;
+		_showNeighborCount = false;
+		LivingRed = 128;
+		LivingGreen = 128;
+		LivingBlue = 128;
+		LivingAlpha = 255;
+		GridRed = 100;
+		GridGreen = 100;
+		GridBlue = 100;
+		GridAlpha = 255;
+		DeadRed = 255;
+		DeadGreen = 255;
+		DeadBlue = 255;
+		DeadAlpha = 255;
+		SaveSettings("settings.dat");
+	}
 
 	wxColor GetLivingColor()
 	{
@@ -69,12 +85,12 @@ struct Settings {
 		return color;
 	}
 
-	void ToggleNeighborCount() 
+	void ToggleNeighborCount()
 	{
 		_showNeighborCount = !_showNeighborCount;
 	}
 
-	void Finite() 
+	void Finite()
 	{
 		_isinfinite = false;
 	}
@@ -118,7 +134,7 @@ struct Settings {
 	}
 
 	// Save settings to a binary file
-		void SaveSettings(const std::string& filename) const {
+	void SaveSettings(const std::string& filename) const {
 		std::ofstream file(filename, std::ios::out | std::ios::binary);
 		if (file.is_open()) {
 			file.write(reinterpret_cast<const char*>(this), sizeof(Settings));

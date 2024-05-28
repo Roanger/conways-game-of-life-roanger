@@ -39,6 +39,8 @@ private:
 
 	wxMenu* _randomizeMenu;
 
+	wxMenuItem* _reset;
+
 	wxMenuItem* _Import;
 
 	wxMenuItem* _New;
@@ -113,11 +115,13 @@ public:
 
 	void OnTrash(wxCommandEvent& _event);
 
-	void OnMenuOption(wxCommandEvent& event);
+	void OnReset(wxCommandEvent& _event);
+
+	void OnMenuOption(wxCommandEvent& _event);
 
 	void RefreshMenuItems();
 
-	void OnShowNeighborCount(wxCommandEvent& event);
+	void OnShowNeighborCount(wxCommandEvent& _event);
 
 	void OnRandomize(wxCommandEvent& _event);
 
