@@ -169,24 +169,17 @@ void Window::OnOpen(wxCommandEvent& _event)
 
 void Window::OnImport(wxCommandEvent& _event)
 {
-	wxFileDialog _filedialog(this, "Open Game of life file", wxEmptyString, wxEmptyString, "Game of Life files (*.cells)  | *.cells", wxFD_OPEN);
+	wxFileDialog _filedialog(this, "Open Game of Life file", wxEmptyString, wxEmptyString, "Game of Life files (*.cells)|*.cells", wxFD_OPEN);
 	if (_filedialog.ShowModal() == wxID_CANCEL)
 	{
 		return;
 	}
-	for (int i = 0; i < _gameBoard.size(); i++)
-	{
-		_gameBoard[i].clear();
-		
-	}
 
-	_gameBoard.clear();
 	
+	_gameBoard.clear();
 
 	std::string _buffer;
-
 	std::ifstream _filestream;
-
 	int _index = 0;
 
 	_filestream.open((std::string)_filedialog.GetPath());
@@ -195,33 +188,42 @@ void Window::OnImport(wxCommandEvent& _event)
 		while (!_filestream.eof())
 		{
 			std::getline(_filestream, _buffer);
-			if (_buffer.size() == 0)
+			if (_buffer.empty())
 			{
 				break;
 			}
-			if (_gameBoard.size() == 0) {
-				_gameBoard.resize(_buffer.size());
+
+			// Resize the game board if needed
+			if (_gameBoard.empty())
+			{
+				_gameBoard.resize(_buffer.size(), std::vector<bool>(_buffer.size(), false));
 			}
-			_gameBoard[_index].resize(_buffer.size());
+
+			
 			for (int i = 0; i < _buffer.size(); i++)
 			{
-				if (_buffer[i] == '*')
+				if (_buffer[i] == 'O')
 				{
 					_gameBoard[_index][i] = true;
 				}
-				else
-				{
-					_gameBoard[_index][i] = false;
-				}
+				
 			}
+
 			_index++;
 		}
 
 		_filestream.close();
 	}
+	int patternWidth = _gameBoard[0].size();
+	int patternHeight = _gameBoard.size();
+
+	int gridWidth = gameSettings._gridSize; 
+	int gridHeight = gameSettings._gridSize; 
+
+	int horizontalOffset = (gridWidth - patternWidth) / 2;
+	int verticalOffset = (gridHeight - patternHeight) / 2;
 
 	initializeGrid();
-	
 	Refresh();
 	_event.Skip();
 }
