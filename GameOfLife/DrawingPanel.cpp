@@ -57,7 +57,7 @@ void DrawingPanel::RndomizewithSeed()
 	{
 		for (int j = 0; j < settingsPtr->_gridSize; j++)
 		{
-			if (rand() % 100 < 45 == 0) // 
+			if (rand() % 100 < 45 == 0) //
 				_gameBoard[i][j] = true;
 			else
 				_gameBoard[i][j] = false;
@@ -66,10 +66,6 @@ void DrawingPanel::RndomizewithSeed()
 
 	Refresh();
 }
-
-
-
-
 
 void DrawingPanel::setGridsize(int _newSize)
 {
@@ -101,7 +97,7 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
 	int _row = _mouseY / cellH;//get row and col
 
 	int _col = _mouseX / cellW;
-	
+
 	if (_row >= 0 && _row < settingsPtr->_gridSize && _col >= 0 && _col < settingsPtr->_gridSize)
 	{
 		_gameBoard[_row][_col] = !_gameBoard[_row][_col];//it works!
@@ -122,12 +118,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	{
 		return;
 	}
-	
-	
+
 	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
 
-	gc->SetFont(wxFontInfo(8), *wxBLUE);// my grid text is still only black i have no idea about this one.
-	
+	gc->SetFont(wxFontInfo(8), *wxGREEN);// my grid text is still only black i have no idea about this one.
 
 	int windowW, windowH;
 
@@ -143,9 +137,9 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 			float x = j * this->cellW;
 
 			float y = i * this->cellH;
-			
+
 			bool _IsAlive = _gameBoard[i][j];
-			
+
 			if (_IsAlive)//set the brush based on the gameboard.
 				gc->SetBrush(wxBrush(settingsPtr->GetLivingColor()));
 			else
@@ -153,15 +147,11 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 			gc->DrawRoundedRectangle(x, y, this->cellW, this->cellH, 2);
 
-			
-
-			if (settingsPtr->_showNeighborCount) 
+			if (settingsPtr->_showNeighborCount)
 			{
-				
 				int _neighborCount = _neighbors[i][j]; // Retrieve neighbor count
-				if (_IsAlive || _neighborCount >= 1) 
+				if (_IsAlive || _neighborCount >= 1)
 				{
-					//wxFontInfo* _font = new wxFontInfo(8);
 					//gc->SetFont(wxFontInfo(8), *wxRED);
 					wxString countStr = wxString::Format("%d", _neighborCount);
 					double _textWidth, _textHeight;
@@ -169,14 +159,11 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 					double _textX = x + (this->cellW - _textWidth) / 2;
 					double _textY = y + (this->cellH - _textHeight) / 2;
-					
+
 					// Render the text
 					dc.DrawText(countStr, _textX, _textY);
-					
-					
 				}
 			}
 		}
 	}
-	
 }

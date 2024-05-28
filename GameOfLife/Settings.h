@@ -3,7 +3,7 @@
 #include <fstream>
 
 struct Settings {
-	int _gridSize = 100;
+	int _gridSize = 50;
 
 	int _timerInt = 40;
 
@@ -30,13 +30,13 @@ struct Settings {
 	unsigned int LivingAlpha = 255;
 
 	//Grid color
-	unsigned int GridRed = 0;
+	unsigned int GridRed = 100;
 
-	unsigned int GridGreen = 0;
+	unsigned int GridGreen = 100;
 
-	unsigned int GridBlue = 0;
+	unsigned int GridBlue = 100;
 
-	unsigned int GridAlpha = 0;
+	unsigned int GridAlpha = 255;
 
 	// Dead cell color
 	unsigned int DeadRed = 255;
@@ -47,15 +47,7 @@ struct Settings {
 
 	unsigned int DeadAlpha = 255;
 
-	/*void InitializeNeighborCounts() simply cannot get these to work w/o bricking everything
-	{
-		neighborCounts.resize(_gridSize);
-	}
-
-	void UpdateNeighborCounts(int row, int col,int count) 
-	{
-		neighborCounts[row][col] = count;
-	}*/
+	
 
 	wxColor GetLivingColor()
 	{
