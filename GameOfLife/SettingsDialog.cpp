@@ -16,8 +16,6 @@ void SettingsDialog::InitializeControls()
 {
 	wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
 
-	
-
 	wxBoxSizer* _gridSizeSizer = new wxBoxSizer(wxHORIZONTAL);// Grid size control (wxSpinCtrl)
 	_gridSizeSizer->Add(new wxStaticText(this, wxID_ANY, "Grid Size:                                 "), 0, wxALIGN_CENTER_VERTICAL);
 	_gridSizeSpinCtrl = new wxSpinCtrl(this, wxID_ANY, wxString::Format("%d", _settingsPtr->_gridSize));
@@ -68,6 +66,8 @@ void SettingsDialog::OnOkButton(wxCommandEvent& event)
 
 	_settingsPtr->SetGridColor(_gridColorCtrl->GetColour());
 
+	_settingsPtr->_showgrid = _grid10;
+
 	_settingsPtr->mseed = _seed;
 
 	_settingsPtr->_isinfinite = _isToroidal;
@@ -90,5 +90,4 @@ void SettingsDialog::OnCancelButton(wxCommandEvent& event)
 
 SettingsDialog::~SettingsDialog()
 {
-	
 }

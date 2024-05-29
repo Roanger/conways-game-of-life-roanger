@@ -163,7 +163,6 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 			gc->DrawRectangle(x, y, this->cellW, this->cellH);
 
-
 			if (settingsPtr->_showgrid)
 			{
 				_solidLines = settingsPtr->_gridSize / 10;

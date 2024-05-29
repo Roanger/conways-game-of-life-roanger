@@ -11,6 +11,8 @@ private:
 
 	int _seed;
 
+	bool _grid10;
+
 	bool _isToroidal;
 
 	Settings* _settingsPtr;

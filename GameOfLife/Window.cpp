@@ -298,9 +298,6 @@ void Window::OnShowGrid(wxCommandEvent& _event)
 	if (_showGrid)
 		_showGrid->Check(gameSettings._showgrid);
 
-
-	
-
 	Refresh();
 	_event.Skip();
 }
