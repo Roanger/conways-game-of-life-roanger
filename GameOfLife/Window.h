@@ -19,6 +19,8 @@ private:
 
 	int _livingCellCount;
 
+	
+
 	bool _isRunning;
 
 	bool _isChecked = false;
@@ -38,6 +40,8 @@ private:
 	wxMenu* _viewMenu;
 
 	wxMenu* _randomizeMenu;
+
+	wxMenuItem* _showGrid;
 
 	wxMenuItem* _reset;
 
@@ -106,6 +110,8 @@ public:
 	void OnTimer(wxTimerEvent& _event);
 
 	void OnSizeChange(wxSizeEvent& _event);
+
+	void OnShowGrid(wxCommandEvent& _event);
 
 	void OnPlay(wxCommandEvent& _event);
 

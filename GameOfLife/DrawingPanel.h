@@ -16,6 +16,8 @@ private:
 
 	int cellH;
 
+	int _solidLines;
+
 	int _neighborCount;
 
 	Settings* settingsPtr;

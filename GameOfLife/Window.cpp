@@ -14,6 +14,7 @@ EVT_MENU(10400, Window::OnRandomizeSeed)
 EVT_MENU(10500, Window::OnFinite)
 EVT_MENU(10600, Window::OnToroidal)
 EVT_MENU(10800, Window::OnReset)
+EVT_MENU(10900, Window::OnShowGrid)
 EVT_MENU(wxID_NEW, Window::OnNew)
 EVT_MENU(wxID_OPEN, Window::OnOpen)
 EVT_MENU(wxID_SAVE, Window::OnSave)
@@ -50,7 +51,10 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_toroidal->SetCheckable(true);
 	_reset = new wxMenuItem(_viewMenu, 10800, "Reset to Defaults", "", wxITEM_CHECK);
 	_reset->SetCheckable(true);
+	_showGrid = new wxMenuItem(_viewMenu, 10900, "Show Grid 10x10", "", wxITEM_CHECK);
+	_showGrid->SetCheckable(true);
 	_viewMenu->Append(_showNeighborCountItem);
+	_viewMenu->Append(_showGrid);
 	_viewMenu->Append(_finite);
 	_viewMenu->Append(_toroidal);
 	_viewMenu->Append(_reset);
@@ -281,6 +285,13 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 	_event.Skip();
 }
 
+void Window::OnShowGrid(wxCommandEvent& _event)
+{
+	gameSettings.ShowGrid();
+	
+	Refresh();
+}
+
 void Window::initializeGrid()//initialise the grid
 {
 	_gameBoard.resize(gameSettings._gridSize);
@@ -380,7 +391,10 @@ void Window::OnTrash(wxCommandEvent& _event)
 void Window::OnReset(wxCommandEvent& _event)
 {
 	gameSettings.ResettoDefaults();
+	_gameBoard.resize(gameSettings._gridSize);
+	_neighbors.resize(gameSettings._gridSize);
 	NextGeneration();
+	Refresh();
 	_event.Skip();
 }
 

@@ -121,9 +121,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	}
 
 	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
+
 	//gc->SetPen(*wxBLACK_PEN);
 
-	gc->SetFont(wxFontInfo(8), *wxBLACK);// my grid text is still only black i have no idea about this one.
+	gc->SetFont(wxFontInfo(8), *wxRED);// my grid text is still only black i have no idea about this one.
 
 	int windowW, windowH;
 
@@ -160,8 +161,25 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 			else
 				gc->SetBrush(wxBrush(settingsPtr->GetDeadColor()));
 
-			gc->DrawRoundedRectangle(x, y, this->cellW, this->cellH, 2);
+			gc->DrawRectangle(x, y, this->cellW, this->cellH);
 
+
+			if (settingsPtr->_showgrid)
+			{
+				_solidLines = settingsPtr->_gridSize / 10;
+
+				dc.SetPen(wxColor(0, 0, 0, 64));
+				for (int i = 0; i < _solidLines; i++)
+				{
+					wxPoint vStart(cellW * 10 * (i + 1), 0);
+					wxPoint vEnd(cellW * 10 * (i + 1), windowH);
+					dc.DrawLine(vStart, vEnd);
+
+					wxPoint hStart(0, cellH * 10 * (i + 1));
+					wxPoint hEnd(windowW, cellH * 10 * (i + 1));
+					dc.DrawLine(hStart, hEnd);
+				}
+			}
 			if (settingsPtr->_showNeighborCount)
 			{
 				if (i >= 0 && i < _neighbors.size() && j >= 0 && j < _neighbors[i].size())

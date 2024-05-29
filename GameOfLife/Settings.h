@@ -85,6 +85,11 @@ struct Settings {
 		return color;
 	}
 
+	void ShowGrid() 
+	{
+		_showgrid = !_showgrid;
+	}
+
 	void ToggleNeighborCount()
 	{
 		_showNeighborCount = !_showNeighborCount;
