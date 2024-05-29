@@ -19,11 +19,11 @@ private:
 
 	int _livingCellCount;
 
-	
-
 	bool _isRunning;
 
 	bool _isChecked = false;
+
+	bool _isChecked_ = false;
 
 	std::string savedFileName;
 

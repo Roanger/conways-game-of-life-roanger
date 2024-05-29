@@ -287,9 +287,22 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 
 void Window::OnShowGrid(wxCommandEvent& _event)
 {
-	gameSettings.ShowGrid();
+	if (_isChecked_)
+	{
+		gameSettings._showgrid = true;
+	}
+	else
+	{
+		gameSettings.ShowGrid();
+	}
+	if (_showGrid)
+		_showGrid->Check(gameSettings._showgrid);
+
+
 	
+
 	Refresh();
+	_event.Skip();
 }
 
 void Window::initializeGrid()//initialise the grid
