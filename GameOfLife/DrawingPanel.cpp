@@ -123,7 +123,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
 	//gc->SetPen(*wxBLACK_PEN);
 
-	gc->SetFont(wxFontInfo(8).FaceName("Arial"), *wxBLACK);// my grid text is still only black i have no idea about this one.
+	gc->SetFont(wxFontInfo(8), *wxBLACK);// my grid text is still only black i have no idea about this one.
 
 	int windowW, windowH;
 

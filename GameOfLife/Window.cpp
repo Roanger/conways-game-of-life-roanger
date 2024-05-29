@@ -116,7 +116,7 @@ void Window::OnNew(wxCommandEvent& _event)
 	_livingCellCount = 0;// Reset living cell count and generation count
 	_generationCount = 0;
 
-	
+	savedFileName.clear();
 
 	NextGeneration();
 
@@ -130,55 +130,25 @@ void Window::OnOpen(wxCommandEvent& _event)
 	{
 		return;
 	}
-	for (int i = 0; i < _gameBoard.size(); i++)
-	{
-		_gameBoard[i].clear();
-		_gameBoard.resize(0);
-		_neighbors.resize(0);
-	}
+	std::ifstream _filestream((std::string)_filedialog.GetPath());
+	if (!_filestream.is_open())
+		return;
 
-	_gameBoard.clear();
-	_gameBoard.resize(0);
-	_neighbors.resize(0);
-	
 	std::string _buffer;
+	std::vector<std::vector<bool>> newGameBoard;
 
-	std::ifstream _filestream;
-
-	int _index = 0;
-
-	_filestream.open((std::string)_filedialog.GetPath());
-	if (_filestream.is_open())
+	while (std::getline(_filestream, _buffer))
 	{
-		while (!_filestream.eof())
-		{
-			std::getline(_filestream, _buffer);
-			if (_buffer.size() == 0)
-			{
-				break;
-			}
-			if (_gameBoard.size() == 0) {
-				_gameBoard.resize(_buffer.size());
-				_neighbors.resize(_buffer.size());
-			}
-			_gameBoard[_index].resize(_buffer.size());
-			_neighbors[_index].resize(_buffer.size());
-			for (int i = 0; i < _buffer.size(); i++)
-			{
-				if (_buffer[i] == '*')
-				{
-					_gameBoard[_index][i] = true;
-				}
-				else
-				{
-					_gameBoard[_index][i] = false;
-				}
-			}
-			_index++;
-		}
-
-		_filestream.close();
+		std::vector<bool> row;
+		for (char c : _buffer)
+			row.push_back(c == '*');
+		newGameBoard.push_back(row);
 	}
+
+	_gameBoard = std::move(newGameBoard);
+
+	_filestream.close();
+
 	initializeGrid();
 	Refresh();
 	_event.Skip();
@@ -192,70 +162,37 @@ void Window::OnImport(wxCommandEvent& _event)
 		return;
 	}
 
-	
-	_gameBoard.clear();
+	_gameBoard.resize(_buffer.size());
+	_neighbors.resize(_buffer.size());
+
+	std::ifstream _filestream((std::string)_filedialog.GetPath());
+	if (!_filestream.is_open())
+		return;
 
 	std::string _buffer;
-	std::ifstream _filestream;
-	int _index = 0;
+	std::vector<std::vector<bool>> newGameBoard;
 
-	_filestream.open((std::string)_filedialog.GetPath());
-	if (_filestream.is_open())
+	while (std::getline(_filestream, _buffer))
 	{
-		while (!_filestream.eof())
-		{
-			std::getline(_filestream, _buffer);
-			if (_buffer.size() == 0)
-			{
-				break;
-			}
-			if (_gameBoard.size() == 0) {
-				_gameBoard.resize(_buffer.size());
-				_neighbors.resize(_buffer.size());
-			}
-			_gameBoard[_index].resize(_buffer.size());
-			_neighbors[_index].resize(_buffer.size());
-			for (int i = 0; i < _buffer.size(); i++)
-			{
-				if (_buffer[i] == 'O')
-				{
-					_gameBoard[_index][i] = true;
-				}
-				else
-				{
-					_gameBoard[_index][i] = false;
-				}
-			}
-			_index++;
-		}
-
-		_filestream.close();
+		std::vector<bool> row;
+		for (char c : _buffer)
+			row.push_back(c == '*');
+		newGameBoard.push_back(row);
 	}
-	//This getting seen but i am missing something maybe hrmmm
-	int patternWidth = _gameBoard[0].size();
-	int patternHeight = _gameBoard.size();
+	int patternWidth = newGameBoard[0].size();
+	int patternHeight = newGameBoard.size();
 
-	int gridWidth = gameSettings._gridSize; 
-	int gridHeight = gameSettings._gridSize; 
+	int horizontalOffset = (gameSettings._gridSize - patternWidth) / 2;
+	int verticalOffset = (gameSettings._gridSize - patternHeight) / 2;
 
-	int horizontalOffset = (gridWidth - patternWidth) / 2;
-	int verticalOffset = (gridHeight - patternHeight) / 2;
+	if (patternWidth > gameSettings._gridSize)
+		gameSettings._gridSize = patternWidth;
+	if (patternHeight > gameSettings._gridSize)
+		gameSettings._gridSize = patternHeight;
 
-	for (int row = 0; row < patternHeight; row++)
-	{
-		for (int col = 0; col < patternWidth; col++)
-		{
-			int newRow = row + verticalOffset;
-			int newCol = col + horizontalOffset;
+	_gameBoard = std::move(newGameBoard);
+	_filestream.close();
 
-			if (newRow >= 0 && newRow < gridHeight && newCol >= 0 && newCol < gridWidth)
-			{
-				
-				_gameBoard[newRow][newCol] = true;
-				_neighbors[newRow][newCol] = true;
-			}
-		}
-	}
 	initializeGrid();
 	Refresh();
 	_event.Skip();
@@ -263,10 +200,17 @@ void Window::OnImport(wxCommandEvent& _event)
 
 void Window::OnSave(wxCommandEvent& _event)
 {
-	//wxFileDialog _savedialog1(this, "Save Game of life file","C:\\Users\\frees\\Documents" , "Glider1.cells", "Game of Life files (*.cells)  | *.cells", wxFD_SAVE);
-	std::string filePath = "C:\\School\\COS_1\\Week_3\\GolImports\\tester.cells";
-	std::ofstream _filestream;
-	_filestream.open(filePath);
+	std::string savedFileName;
+
+	if (savedFileName.empty())
+	{
+		wxFileDialog _savedialog(this, "Save Game of life file", wxEmptyString, wxEmptyString, "Game of Life files (*.cells) | *.cells", wxFD_SAVE | wxFD_OVERWRITE_PROMPT);
+		if (_savedialog.ShowModal() == wxID_CANCEL)
+			return;
+
+		savedFileName = (std::string)_savedialog.GetPath();
+	}
+	std::ofstream _filestream(savedFileName);
 	if (_filestream.is_open())
 	{
 		for (int i = 0; i < _gameBoard.size(); i++)
@@ -274,13 +218,9 @@ void Window::OnSave(wxCommandEvent& _event)
 			for (int j = 0; j < _gameBoard[i].size(); j++)
 			{
 				if (_gameBoard[i][j])
-				{
 					_filestream << "*";
-				}
 				else
-				{
 					_filestream << ".";
-				}
 			}
 			_filestream << "\n";
 		}
@@ -319,10 +259,9 @@ void Window::OnSave_As(wxCommandEvent& _event)
 		}
 		_filestream.close();
 	}
-	
+
 	Refresh();
 	_event.Skip();
-	
 }
 
 void Window::OnExit(wxCommandEvent& _event)
@@ -336,7 +275,7 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 	if (_drawingPanel)
 	{
 		_drawingPanel->SetSize(_event.GetSize());
-		
+
 		Refresh();
 	}
 	_event.Skip();
@@ -466,15 +405,15 @@ void Window::RefreshMenuItems()
 
 void Window::OnShowNeighborCount(wxCommandEvent& _event)
 {
-	if (_isChecked) 
+	if (_isChecked)
 	{
 		gameSettings._showNeighborCount = true;
 	}
-	else 
+	else
 	{
 		gameSettings.ToggleNeighborCount();
 	}
-	
+
 	Refresh();
 
 	if (_showNeighborCountItem)
@@ -591,11 +530,10 @@ void Window::NextGeneration()
 			if (_sandbox[i][j])
 				livingCells++;
 		}
-		
 	}
 	//_gameBoard.swap(_sandbox);
 	std::swap(_sandbox, _gameBoard);
-	
+
 	for (int i = 0; i < _Row; i++)
 	{
 		for (int j = 0; j < _Col; j++)

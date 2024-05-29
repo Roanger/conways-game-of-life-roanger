@@ -23,15 +23,15 @@ private:
 
 	bool _isChecked = false;
 
-	std::string _filepath = "C:\\Users\\frees\\Documents";
+	std::string savedFileName;
+
+	std::string _buffer;
 
 	std::vector<std::vector<bool>> _gameBoard;
 
 	std::vector<std::vector<bool>> _sandbox;
 
 	std::vector<std::vector<int>> _neighbors;
-
-	wxString savedFileName;
 
 	wxMenu* _fileMenu;
 
@@ -102,7 +102,7 @@ public:
 	void OnSave_As(wxCommandEvent& _event);
 
 	void OnExit(wxCommandEvent& _event);
-	
+
 	void OnTimer(wxTimerEvent& _event);
 
 	void OnSizeChange(wxSizeEvent& _event);
