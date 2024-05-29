@@ -10,9 +10,13 @@ private:
 
 	void OnPaint(wxPaintEvent& _Paint);
 
+	bool _IsAlive;
+
 	int cellW;
 
 	int cellH;
+
+	int _neighborCount;
 
 	Settings* settingsPtr;
 

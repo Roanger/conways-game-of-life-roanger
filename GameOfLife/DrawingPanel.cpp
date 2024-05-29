@@ -80,7 +80,6 @@ DrawingPanel::DrawingPanel(std::vector<std::vector<bool>>& gameBoardRef) : _game
 
 		_gameBoard.push_back(_row);
 	}
-	
 }
 
 void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
@@ -124,7 +123,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
 	//gc->SetPen(*wxBLACK_PEN);
 
-	gc->SetFont(wxFontInfo(8), *wxGREEN);// my grid text is still only black i have no idea about this one.
+	gc->SetFont(wxFontInfo(8).FaceName("Arial"), *wxBLACK);// my grid text is still only black i have no idea about this one.
 
 	int windowW, windowH;
 
@@ -132,6 +131,12 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 	this->cellW = windowW / settingsPtr->_gridSize;
 	this->cellH = windowH / settingsPtr->_gridSize;
+
+	_neighbors.resize(_gameBoard.size());
+	for (int i = 0; i < _gameBoard.size(); i++)
+	{
+		_neighbors[i].resize(_gameBoard[i].size());
+	}
 
 	for (int i = 0; i < settingsPtr->_gridSize; i++)
 	{
@@ -141,7 +146,14 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 			float y = i * this->cellH;
 
-			bool _IsAlive = _gameBoard[i][j];
+			if (i >= 0 && i < _gameBoard.size() && j >= 0 && j < _gameBoard[i].size())
+			{
+				_IsAlive = _gameBoard[i][j];
+			}
+			else
+			{
+				_IsAlive = false;
+			}
 
 			if (_IsAlive)//set the brush based on the gameboard.
 				gc->SetBrush(wxBrush(settingsPtr->GetLivingColor()));
@@ -152,8 +164,12 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 			if (settingsPtr->_showNeighborCount)
 			{
-				int _neighborCount = _neighbors[i][j]; // Retrieve neighbor count
-				if (_IsAlive || _neighborCount >= 1)
+				if (i >= 0 && i < _neighbors.size() && j >= 0 && j < _neighbors[i].size())
+				{
+					_neighborCount = _neighbors[i][j];
+				}
+
+				if (_IsAlive || _neighborCount > 0)
 				{
 					//gc->SetFont(wxFontInfo(8), *wxRED);
 					wxString countStr = wxString::Format("%d", _neighborCount);
@@ -165,7 +181,6 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 					// Render the text
 					dc.DrawText(countStr, _textX, _textY);
-
 				}
 			}
 		}

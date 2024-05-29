@@ -77,11 +77,15 @@ void SettingsDialog::OnOkButton(wxCommandEvent& event)
 	Refresh();
 
 	EndModal(wxID_OK);
+
+	event.Skip();
 }
 
 void SettingsDialog::OnCancelButton(wxCommandEvent& event)
 {
 	EndModal(wxID_CANCEL);
+
+	event.Skip();
 }
 
 SettingsDialog::~SettingsDialog()

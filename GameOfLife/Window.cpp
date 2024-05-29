@@ -134,11 +134,13 @@ void Window::OnOpen(wxCommandEvent& _event)
 	{
 		_gameBoard[i].clear();
 		_gameBoard.resize(0);
+		_neighbors.resize(0);
 	}
 
 	_gameBoard.clear();
 	_gameBoard.resize(0);
-
+	_neighbors.resize(0);
+	
 	std::string _buffer;
 
 	std::ifstream _filestream;
@@ -157,8 +159,10 @@ void Window::OnOpen(wxCommandEvent& _event)
 			}
 			if (_gameBoard.size() == 0) {
 				_gameBoard.resize(_buffer.size());
+				_neighbors.resize(_buffer.size());
 			}
 			_gameBoard[_index].resize(_buffer.size());
+			_neighbors[_index].resize(_buffer.size());
 			for (int i = 0; i < _buffer.size(); i++)
 			{
 				if (_buffer[i] == '*')
@@ -201,27 +205,27 @@ void Window::OnImport(wxCommandEvent& _event)
 		while (!_filestream.eof())
 		{
 			std::getline(_filestream, _buffer);
-			if (_buffer.empty())
+			if (_buffer.size() == 0)
 			{
 				break;
 			}
-
-			// Resize the game board if needed
-			if (_gameBoard.empty())
-			{
-				_gameBoard.resize(_buffer.size(), std::vector<bool>(_buffer.size(), false));
+			if (_gameBoard.size() == 0) {
+				_gameBoard.resize(_buffer.size());
+				_neighbors.resize(_buffer.size());
 			}
-
-			
+			_gameBoard[_index].resize(_buffer.size());
+			_neighbors[_index].resize(_buffer.size());
 			for (int i = 0; i < _buffer.size(); i++)
 			{
-				if (_buffer[i] == '0')
+				if (_buffer[i] == 'O')
 				{
 					_gameBoard[_index][i] = true;
 				}
-				
+				else
+				{
+					_gameBoard[_index][i] = false;
+				}
 			}
-
 			_index++;
 		}
 
@@ -248,6 +252,7 @@ void Window::OnImport(wxCommandEvent& _event)
 			{
 				
 				_gameBoard[newRow][newCol] = true;
+				_neighbors[newRow][newCol] = true;
 			}
 		}
 	}
@@ -331,7 +336,7 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 	if (_drawingPanel)
 	{
 		_drawingPanel->SetSize(_event.GetSize());
-
+		
 		Refresh();
 	}
 	_event.Skip();

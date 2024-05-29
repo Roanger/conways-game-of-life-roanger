@@ -62,7 +62,7 @@ struct Settings {
 		DeadGreen = 255;
 		DeadBlue = 255;
 		DeadAlpha = 255;
-		SaveSettings("settings.dat");
+		SaveSettings("settings.bin");
 	}
 
 	wxColor GetLivingColor()
