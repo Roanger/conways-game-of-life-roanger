@@ -21,6 +21,8 @@ private:
 
 	bool _isRunning;
 
+	bool _grid = true;
+
 	bool _isChecked = false;
 
 	bool _isChecked_ = false;
@@ -42,6 +44,8 @@ private:
 	wxMenu* _randomizeMenu;
 
 	wxMenuItem* _showGrid;
+
+	wxMenuItem* _showGrid10;
 
 	wxMenuItem* _reset;
 
@@ -113,6 +117,8 @@ public:
 
 	void OnShowGrid(wxCommandEvent& _event);
 
+	void OnShowGrid10(wxCommandEvent& _event);
+
 	void OnPlay(wxCommandEvent& _event);
 
 	void OnPause(wxCommandEvent& _event);
@@ -138,6 +144,12 @@ public:
 	void OnToroidal(wxCommandEvent& _event);
 
 	int CountNeighbors(int _row, int _col);
+
+	void CalculateNeighbors();
+
+	void CalculateLivingCells();
+
+	void RefreshWindow();
 
 	void NextGeneration();
 

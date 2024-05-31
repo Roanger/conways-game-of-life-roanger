@@ -14,7 +14,8 @@ EVT_MENU(10400, Window::OnRandomizeSeed)
 EVT_MENU(10500, Window::OnFinite)
 EVT_MENU(10600, Window::OnToroidal)
 EVT_MENU(10800, Window::OnReset)
-EVT_MENU(10900, Window::OnShowGrid)
+EVT_MENU(10900, Window::OnShowGrid10)
+EVT_MENU(10901, Window::OnShowGrid)
 EVT_MENU(wxID_NEW, Window::OnNew)
 EVT_MENU(wxID_OPEN, Window::OnOpen)
 EVT_MENU(wxID_SAVE, Window::OnSave)
@@ -51,13 +52,17 @@ Window::Window() : wxFrame(nullptr, wxID_ANY, "Game of Life!", wxPoint(0, 0), wx
 	_toroidal->SetCheckable(true);
 	_reset = new wxMenuItem(_viewMenu, 10800, "Reset to Defaults", "", wxITEM_CHECK);
 	_reset->SetCheckable(true);
-	_showGrid = new wxMenuItem(_viewMenu, 10900, "Show Grid 10x10", "", wxITEM_CHECK);
+	_showGrid10 = new wxMenuItem(_viewMenu, 10900, "Show Grid 10x10", "", wxITEM_CHECK);
+	_showGrid10->SetCheckable(true);
+	_showGrid = new wxMenuItem(_viewMenu, 10901, "Show Grid", "", wxITEM_CHECK);
 	_showGrid->SetCheckable(true);
 	_viewMenu->Append(_showNeighborCountItem);
 	_viewMenu->Append(_showGrid);
+	_viewMenu->Append(_showGrid10);
 	_viewMenu->Append(_finite);
 	_viewMenu->Append(_toroidal);
 	_viewMenu->Append(_reset);
+	
 	_showNeighborCountItem->Check(true);
 
 	_randomizeMenu = new wxMenu;
@@ -287,7 +292,7 @@ void Window::OnSizeChange(wxSizeEvent& _event)
 
 void Window::OnShowGrid(wxCommandEvent& _event)
 {
-	if (_isChecked_)
+	if (_grid)
 	{
 		gameSettings._showgrid = true;
 	}
@@ -297,6 +302,23 @@ void Window::OnShowGrid(wxCommandEvent& _event)
 	}
 	if (_showGrid)
 		_showGrid->Check(gameSettings._showgrid);
+
+	Refresh();
+	_event.Skip();
+}
+
+void Window::OnShowGrid10(wxCommandEvent& _event)
+{
+	if (_isChecked_)
+	{
+		gameSettings._showgrid10 = true;
+	}
+	else
+	{
+		gameSettings.ShowGrid10();
+	}
+	if (_showGrid10)
+		_showGrid10->Check(gameSettings._showgrid10);
 
 	Refresh();
 	_event.Skip();
@@ -516,6 +538,46 @@ int Window::CountNeighbors(int _row, int _col)
 	return count;
 }
 
+void Window::CalculateNeighbors()
+{
+	for (int i = 0; i < _gameBoard.size(); i++)
+	{
+		for (int j = 0; j < _gameBoard[0].size(); j++)
+		{
+			int neighbors = CountNeighbors(i, j);
+			_neighbors[i][j] = neighbors;
+			Refresh();
+		}
+	}
+}
+void Window::CalculateLivingCells()
+{
+	int _livingCellCount = 0;
+	for (int i = 0; i < _gameBoard.size(); i++)
+	{
+		for (int j = 0; j < _gameBoard[0].size(); j++)
+		{
+			
+			if (_gameBoard[i][j]) 
+			{
+				_livingCellCount++;
+			}
+			Refresh();
+			
+		}
+	}
+}
+//wxString statusText = wxString::Format("Living Cells: %d", livingCells);// Update status bar text with livingCells count
+//_statusBar->SetStatusText(statusText, 1);
+
+void Window::RefreshWindow()
+{
+	CalculateNeighbors();
+	CalculateLivingCells();
+	//UpdateStatusText();
+	Refresh();
+}
+
 void Window::NextGeneration()
 {
 	int _Row = _gameBoard.size();
@@ -529,7 +591,7 @@ void Window::NextGeneration()
 			_sandbox[i][j] = false;
 		}
 	}
-	int livingCells = 0; // Counter for living cells
+	int _livingCellCount = 0; // Counter for living cells
 
 	for (int i = 0; i < _Row; i++)
 	{
@@ -552,13 +614,13 @@ void Window::NextGeneration()
 					_sandbox[i][j] = true; // Becomes alive
 			}
 			if (_sandbox[i][j])
-				livingCells++;
+				_livingCellCount++;
 		}
 	}
 	//_gameBoard.swap(_sandbox);
 	std::swap(_sandbox, _gameBoard);
 
-	for (int i = 0; i < _Row; i++)
+	/*for (int i = 0; i < _Row; i++)
 	{
 		for (int j = 0; j < _Col; j++)
 		{
@@ -566,10 +628,12 @@ void Window::NextGeneration()
 			_neighbors[i][j] = neighbors;
 			Refresh();
 		}
-	}
+	}*/
+	CalculateNeighbors();
+	
 
 	UpdateStatusText();
-	wxString statusText = wxString::Format("Living Cells: %d", livingCells);// Update status bar text with livingCells count
+	wxString statusText = wxString::Format("Living Cells: %d", _livingCellCount);// Update status bar text with livingCells count
 	_statusBar->SetStatusText(statusText, 1);
 
 	Refresh();

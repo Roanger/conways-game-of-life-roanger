@@ -11,6 +11,8 @@ struct Settings {
 
 	bool _showgrid = true;
 
+	bool _showgrid10 = true;
+
 	bool _isinfinite = false;
 
 	bool _showNeighborCount = false;
@@ -47,6 +49,7 @@ struct Settings {
 	{
 		int _gridSize = 50;
 		int _timerInt = 40;
+		_showgrid = true;
 		_isinfinite = true;
 		_showgrid = true;
 		_showNeighborCount = false;
@@ -84,10 +87,14 @@ struct Settings {
 
 		return color;
 	}
-
-	void ShowGrid() 
+	void ShowGrid()
 	{
 		_showgrid = !_showgrid;
+	}
+
+	void ShowGrid10() 
+	{
+		_showgrid10 = !_showgrid10;
 	}
 
 	void ToggleNeighborCount()

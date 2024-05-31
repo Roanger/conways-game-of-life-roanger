@@ -66,7 +66,9 @@ void SettingsDialog::OnOkButton(wxCommandEvent& event)
 
 	_settingsPtr->SetGridColor(_gridColorCtrl->GetColour());
 
-	_settingsPtr->_showgrid = _grid10;
+	_settingsPtr->_showgrid = _grid;
+
+	_settingsPtr->_showgrid10 = _grid10;
 
 	_settingsPtr->mseed = _seed;
 

@@ -1,6 +1,7 @@
 #include "DrawingPanel.h"
 #include "wx/graphics.h"
 #include "wx/dcbuffer.h"
+#include "Window.h"
 #include <ctime>
 #include <cstdlib>
 
@@ -103,6 +104,9 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
 		_gameBoard[_row][_col] = !_gameBoard[_row][_col];//it works!
 
 		Refresh();
+		//window->CalculateNeighbors();
+		//window->CalculateLivingCells();
+		//window->RefreshWindow();
 	}
 	_event.Skip();
 }
@@ -119,9 +123,10 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 	{
 		return;
 	}
-
-	gc->SetPen(wxPen(settingsPtr->GetGridColor()));
-
+	if (settingsPtr->_showgrid)
+	{
+		gc->SetPen(wxPen(settingsPtr->GetGridColor()));
+	}
 	//gc->SetPen(*wxBLACK_PEN);
 
 	gc->SetFont(wxFontInfo(8), *wxRED);// my grid text is still only black i have no idea about this one.
@@ -163,7 +168,7 @@ void DrawingPanel::OnPaint(wxPaintEvent& _Paint)
 
 			gc->DrawRectangle(x, y, this->cellW, this->cellH);
 
-			if (settingsPtr->_showgrid)
+			if (settingsPtr->_showgrid10)
 			{
 				_solidLines = settingsPtr->_gridSize / 10;
 

@@ -2,7 +2,7 @@
 #include "wx/wx.h"
 #include "Settings.h"
 
-
+class Window;
 class DrawingPanel :
 	public wxPanel
 {
@@ -19,6 +19,8 @@ private:
 	int _solidLines;
 
 	int _neighborCount;
+
+	Window* window;
 
 	Settings* settingsPtr;
 
