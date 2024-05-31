@@ -30,7 +30,7 @@ private:
 
 public:
 
-	DrawingPanel(wxWindow* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef, std::vector<std::vector<int>>& _neighbors);
+	DrawingPanel(Window* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef, std::vector<std::vector<int>>& _neighbors);
 
 	~DrawingPanel();
 

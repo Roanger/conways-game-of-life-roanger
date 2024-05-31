@@ -540,9 +540,9 @@ int Window::CountNeighbors(int _row, int _col)
 
 void Window::CalculateNeighbors()
 {
-	for (int i = 0; i < _gameBoard.size(); i++)
+	for (int i = 0; i < gameSettings._gridSize; i++)
 	{
-		for (int j = 0; j < _gameBoard[0].size(); j++)
+		for (int j = 0; j < gameSettings._gridSize; j++)
 		{
 			int neighbors = CountNeighbors(i, j);
 			_neighbors[i][j] = neighbors;
@@ -553,9 +553,9 @@ void Window::CalculateNeighbors()
 void Window::CalculateLivingCells()
 {
 	int _livingCellCount = 0;
-	for (int i = 0; i < _gameBoard.size(); i++)
+	for (int i = 0; i < gameSettings._gridSize; i++)
 	{
-		for (int j = 0; j < _gameBoard[0].size(); j++)
+		for (int j = 0; j < gameSettings._gridSize; j++)
 		{
 			
 			if (_gameBoard[i][j]) 
@@ -567,35 +567,34 @@ void Window::CalculateLivingCells()
 		}
 	}
 }
-//wxString statusText = wxString::Format("Living Cells: %d", livingCells);// Update status bar text with livingCells count
-//_statusBar->SetStatusText(statusText, 1);
+
 
 void Window::RefreshWindow()
 {
-	CalculateNeighbors();
-	CalculateLivingCells();
+	//CalculateNeighbors();
+	//CalculateLivingCells();
 	//UpdateStatusText();
 	Refresh();
 }
 
 void Window::NextGeneration()
 {
-	int _Row = _gameBoard.size();
+	//int _Row = _gameBoard.size();
 
-	int _Col = _gameBoard[0].size();
+	//int _Col = _gameBoard[0].size();
 
-	for (int i = 0; i < _Row; i++)
+	for (int i = 0; i < gameSettings._gridSize; i++)
 	{
-		for (int j = 0; j < _Col; j++)
+		for (int j = 0; j < gameSettings._gridSize; j++)
 		{
 			_sandbox[i][j] = false;
 		}
 	}
 	int _livingCellCount = 0; // Counter for living cells
 
-	for (int i = 0; i < _Row; i++)
+	for (int i = 0; i < gameSettings._gridSize; i++)
 	{
-		for (int j = 0; j < _Col; j++)
+		for (int j = 0; j < gameSettings._gridSize; j++)
 		{
 			int neighbors = CountNeighbors(i, j);
 
@@ -620,19 +619,20 @@ void Window::NextGeneration()
 	//_gameBoard.swap(_sandbox);
 	std::swap(_sandbox, _gameBoard);
 
-	/*for (int i = 0; i < _Row; i++)
+	for (int i = 0; i < gameSettings._gridSize; i++)
 	{
-		for (int j = 0; j < _Col; j++)
+		for (int j = 0; j < gameSettings._gridSize; j++)
 		{
 			int neighbors = CountNeighbors(i, j);
 			_neighbors[i][j] = neighbors;
 			Refresh();
 		}
-	}*/
-	CalculateNeighbors();
+	}
+	//CalculateNeighbors();
 	
 
 	UpdateStatusText();
+	
 	wxString statusText = wxString::Format("Living Cells: %d", _livingCellCount);// Update status bar text with livingCells count
 	_statusBar->SetStatusText(statusText, 1);
 

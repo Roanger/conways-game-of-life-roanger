@@ -21,7 +21,7 @@ private:
 
 	bool _isRunning;
 
-	bool _grid = true;
+	bool _grid = false;
 
 	bool _isChecked = false;
 

@@ -11,7 +11,7 @@ EVT_LEFT_UP(DrawingPanel::OnMouseUp)
 wxEND_EVENT_TABLE()
 
 //adding the vector of vectors in here had me worried but it allowed me to initialize everything.
-DrawingPanel::DrawingPanel(wxWindow* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef, std::vector<std::vector<int>>& _neighbors)
+DrawingPanel::DrawingPanel(Window* window, wxSize size, Settings* settings, std::vector<std::vector<bool>>& gameBoardRef, std::vector<std::vector<int>>& _neighbors)
 	: wxPanel(window, wxID_ANY, wxPoint(0, 0), size), cellW(), cellH(), _gameBoard(gameBoardRef), _neighbors(_neighbors)
 {
 	this->SetBackgroundStyle(wxBG_STYLE_PAINT);
@@ -102,12 +102,11 @@ void DrawingPanel::OnMouseUp(wxMouseEvent& _event)
 	if (_row >= 0 && _row < settingsPtr->_gridSize && _col >= 0 && _col < settingsPtr->_gridSize)
 	{
 		_gameBoard[_row][_col] = !_gameBoard[_row][_col];//it works!
-
-		Refresh();
-		//window->CalculateNeighbors();
-		//window->CalculateLivingCells();
 		//window->RefreshWindow();
+		//Refresh();
 	}
+	//window->RefreshWindow();
+	Refresh();
 	_event.Skip();
 }
 
