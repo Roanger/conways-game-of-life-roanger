@@ -583,18 +583,18 @@ void Window::NextGeneration()
 
 	//int _Col = _gameBoard[0].size();
 
-	for (int i = 0; i < gameSettings._gridSize; i++)
+	for (int i = 0; i < _gameBoard.size(); i++)
 	{
-		for (int j = 0; j < gameSettings._gridSize; j++)
+		for (int j = 0; j < _gameBoard[0].size(); j++)
 		{
 			_sandbox[i][j] = false;
 		}
 	}
 	int _livingCellCount = 0; // Counter for living cells
 
-	for (int i = 0; i < gameSettings._gridSize; i++)
+	for (int i = 0; i < _gameBoard.size(); i++)
 	{
-		for (int j = 0; j < gameSettings._gridSize; j++)
+		for (int j = 0; j < _gameBoard[0].size(); j++)
 		{
 			int neighbors = CountNeighbors(i, j);
 
