@@ -619,9 +619,9 @@ void Window::NextGeneration()
 	//_gameBoard.swap(_sandbox);
 	std::swap(_sandbox, _gameBoard);
 
-	for (int i = 0; i < gameSettings._gridSize; i++)
+	for (int i = 0; i < _gameBoard.size(); i++)
 	{
-		for (int j = 0; j < gameSettings._gridSize; j++)
+		for (int j = 0; j < _gameBoard[0].size(); j++)
 		{
 			int neighbors = CountNeighbors(i, j);
 			_neighbors[i][j] = neighbors;
