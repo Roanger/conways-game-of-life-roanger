@@ -1,7 +1,7 @@
 #pragma once
-#include "wx/wx.h"
-#include "wx/numdlg.h"
-#include "wx/filedlg.h"
+#include <wx/wx.h>
+#include <wx/numdlg.h>
+#include <wx/filedlg.h>
 #include "DrawingPanel.h"
 #include <vector>
 #include "play.xpm"

@@ -1,7 +1,7 @@
 #pragma once
-#include "wx/wx.h"
-#include "wx/spinctrl.h"
-#include "wx/clrpicker.h"
+#include <wx/wx.h>
+#include <wx/spinctrl.h>
+#include <wx/clrpicker.h>
 #include "Settings.h"
 
 class SettingsDialog :

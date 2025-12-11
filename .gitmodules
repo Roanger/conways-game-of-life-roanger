@@ -1,0 +1,3 @@
+[submodule "wxWidgets-3.2.4"]
+	path = wxWidgets-3.2.4
+	url = https://github.com/wxWidgets/wxWidgets.git
